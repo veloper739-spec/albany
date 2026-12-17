@@ -1,1746 +1,2026 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2027년 알바·직장인 연차 발생일수 &amp; 연차수당 계산기 | 입사일·비례연차 자동계산</title>
-    <meta name="description" content="2027년 최저시급 10,700원 및 근로기준법 제60조 기준! 입사일만 입력하면 일반 직장인 연차 발생일수, 단시간 알바 비례 연차(시간), 미사용 연차수당을 1초 만에 자동 계산해 드립니다.">
-    <meta name="keywords" content="2027 연차 계산기, 알바 연차수당 계산기, 비례연차 계산기, 미사용 연차수당, 1년 미만 월차, 5인 미만 연차, 근로기준법 제60조">
-    <link rel="canonical" href="https://albany.veloper739.workers.dev/annual.html">
-
-    <!-- Open Graph / SNS 공유 메타태그 -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://albany.veloper739.workers.dev/annual.html">
-    <meta property="og:title" content="2027년 알바·직장인 연차 발생일수 & 연차수당 계산기">
-    <meta property="og:description" content="입사일과 급여만 입력하면 법정 연차 발생일수, 알바 비례 연차, 예상 미사용 연차수당을 즉시 계산합니다.">
-    <meta property="og:locale" content="ko_KR">
-
-    <!-- =====================================================================
-         [안내] 추후 Google AdSense 승인 신청 시 발급받는 애드센스 스크립트를
-         바로 아래 위치(<head> 내부)에 붙여넣으시면 됩니다.
-         ===================================================================== -->
-
-    <style>
-        /* =========================================
-           1. 디자인 토큰 및 기본 스타일
-           ========================================= */
-        :root {
-            --bg-page: #f4f6f9;
-            --bg-card: #ffffff;
-            --bg-subtle: #f1f5f9;
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --primary-light: #eff6ff;
-            --emerald: #059669;
-            --emerald-dark: #047857;
-            --emerald-light: #ecfdf5;
-            --text-main: #0f172a;
-            --text-sub: #475569;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --warning-bg: #fffbeb;
-            --warning-border: #fde68a;
-            --warning-text: #b45309;
-            --danger-bg: #fef2f2;
-            --danger-border: #fecaca;
-            --danger-text: #dc2626;
-            --radius-lg: 18px;
-            --radius-md: 12px;
-            --radius-sm: 8px;
-            --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
-            --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            font-family: var(--font-sans);
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            line-height: 1.6;
-            word-break: keep-all;
-        }
-
-        /* =========================================
-           2. 상단 고정 허브 네비게이션 바
-           ========================================= */
-        .hub-nav {
-            background-color: #ffffff;
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .hub-nav-inner {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 12px 16px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .hub-brand {
-            font-size: 1rem;
-            font-weight: 800;
-            color: var(--text-main);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            letter-spacing: -0.02em;
-            white-space: nowrap;
-        }
-
-        .hub-brand-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--primary);
-            display: inline-block;
-            flex-shrink: 0;
-        }
-
-        .hub-links {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-
-        .hub-links::-webkit-scrollbar {
-            display: none;
-        }
-
-        .hub-link {
-            text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--text-sub);
-            padding: 7px 12px;
-            border-radius: 999px;
-            background-color: var(--bg-subtle);
-            white-space: nowrap;
-            transition: all 0.15s ease;
-        }
-
-        .hub-link:hover {
-            background-color: #e2e8f0;
-            color: var(--text-main);
-        }
-
-        .hub-link.active {
-            background-color: var(--primary);
-            color: #ffffff;
-        }
-
-        /* =========================================
-           3. 레이아웃 및 헤더
-           ========================================= */
-        .container {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 24px 16px 64px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 22px;
-        }
-
-        .badge-year {
-            display: inline-block;
-            background-color: var(--primary-light);
-            color: var(--primary);
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 999px;
-            margin-bottom: 10px;
-        }
-
-        header h1 {
-            font-size: 1.58rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
-        }
-
-        header p {
-            font-size: 0.93rem;
-            color: var(--text-sub);
-        }
-
-        .card {
-            background-color: var(--bg-card);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            box-shadow: var(--shadow-card);
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            margin-bottom: 20px;
-        }
-
-        .section-title {
-            font-size: 1.12rem;
-            font-weight: 800;
-            margin-bottom: 16px;
-            color: var(--text-main);
-        }
-
-        /* =========================================
-           4. 폼 입력 요소 및 탭
-           ========================================= */
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group:last-child {
-            margin-bottom: 0;
-        }
-
-        .form-label {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 8px;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .form-hint {
-            font-size: 0.78rem;
-            font-weight: 500;
-            color: var(--text-muted);
-        }
-
-        .segment-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            background-color: var(--bg-subtle);
-            padding: 4px;
-            border-radius: var(--radius-md);
-            gap: 4px;
-        }
-
-        .seg-btn {
-            border: none;
-            background: transparent;
-            padding: 10px 8px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text-sub);
-            border-radius: 9px;
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.15s ease;
-        }
-
-        .seg-btn.active {
-            background-color: #ffffff;
-            color: var(--primary);
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-        }
-
-        .main-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            background-color: var(--bg-subtle);
-            padding: 5px;
-            border-radius: 14px;
-            gap: 6px;
-            margin-bottom: 20px;
-        }
-
-        .main-tab-btn {
-            border: none;
-            background: transparent;
-            padding: 12px 10px;
-            font-size: 0.92rem;
-            font-weight: 800;
-            color: var(--text-sub);
-            border-radius: 10px;
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.15s ease;
-        }
-
-        .main-tab-btn.active {
-            background-color: #ffffff;
-            color: var(--primary);
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-        }
-
-        .date-grid, .two-col-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .sub-field-label {
-            display: block;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 5px;
-        }
-
-        .input-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .text-input {
-            width: 100%;
-            height: 48px;
-            padding: 0 14px;
-            font-size: 1.02rem;
-            font-weight: 700;
-            font-family: inherit;
-            color: var(--text-main);
-            background-color: #ffffff;
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-md);
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .text-input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-        }
-
-        .text-input.has-unit {
-            padding-right: 48px;
-            text-align: right;
-        }
-
-        .input-unit {
-            position: absolute;
-            right: 14px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            pointer-events: none;
-        }
-
-        .preset-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .preset-btn {
-            background-color: var(--bg-subtle);
-            color: var(--text-sub);
-            border: 1px solid transparent;
-            border-radius: 999px;
-            padding: 6px 12px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.15s ease;
-        }
-
-        .preset-btn:hover {
-            background-color: #e2e8f0;
-            color: var(--text-main);
-        }
-
-        .preset-btn.active {
-            background-color: var(--primary-light);
-            color: var(--primary);
-            border-color: #bfdbfe;
-        }
-
-        /* 근속기간 요약 바 */
-        .tenure-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--bg-subtle);
-            padding: 11px 14px;
-            border-radius: var(--radius-md);
-            margin-top: 10px;
-            font-size: 0.86rem;
-        }
-
-        .tenure-text {
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .tenure-badge {
-            font-size: 0.76rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background-color: var(--primary-light);
-            color: var(--primary);
-        }
-
-        /* 경고 및 안내 박스 */
-        .notice-box {
-            padding: 12px 14px;
-            border-radius: var(--radius-md);
-            font-size: 0.83rem;
-            line-height: 1.55;
-            margin-top: 10px;
-        }
-
-        .notice-box.warning {
-            background-color: var(--warning-bg);
-            color: var(--warning-text);
-            border: 1px solid var(--warning-border);
-        }
-
-        .notice-box.danger {
-            background-color: var(--danger-bg);
-            color: var(--danger-text);
-            border: 1px solid var(--danger-border);
-        }
-
-        .notice-box.info {
-            background-color: var(--primary-light);
-            color: #1e40af;
-            border: 1px solid #dbeafe;
-        }
-
-        .tab-panel {
-            display: none;
-        }
-
-        .tab-panel.active {
-            display: block;
-        }
-
-        /* =========================================
-           5. 결과 카드 영역 (에메랄드 강조)
-           ========================================= */
-        .result-hero {
-            background: linear-gradient(135deg, #059669 0%, #047857 100%);
-            color: #ffffff;
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            margin-bottom: 16px;
-            box-shadow: 0 10px 24px rgba(5, 150, 105, 0.22);
-        }
-
-        .result-hero.inactive {
-            background: linear-gradient(135deg, #475569 0%, #334155 100%);
-            box-shadow: 0 10px 24px rgba(51, 65, 85, 0.2);
-        }
-
-        .result-hero-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            font-size: 0.88rem;
-            margin-bottom: 8px;
-        }
-
-        .status-pill {
-            font-size: 0.76rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 999px;
-        }
-
-        .status-pill.ok {
-            background-color: #d1fae5;
-            color: #065f46;
-        }
-
-        .status-pill.warn {
-            background-color: #fef3c7;
-            color: #92400e;
-        }
-
-        .status-pill.err {
-            background-color: #fee2e2;
-            color: #991b1b;
-        }
-
-        .result-main-amount {
-            font-size: 2.2rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.2;
-            margin-bottom: 8px;
-        }
-
-        .result-sub-note {
-            font-size: 0.84rem;
-            opacity: 0.94;
-        }
-
-        .breakdown-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .breakdown-item {
-            background-color: #f8fafc;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 13px 14px;
-        }
-
-        .bd-label {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-
-        .bd-value {
-            font-size: 1.04rem;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .bd-value.emerald {
-            color: var(--emerald);
-        }
-
-        .bd-value.primary {
-            color: var(--primary);
-        }
-
-        .formula-breakdown-box {
-            background-color: #f8fafc;
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--emerald);
-            border-radius: var(--radius-md);
-            padding: 14px;
-            font-size: 0.84rem;
-            color: var(--text-sub);
-            margin-bottom: 14px;
-            line-height: 1.6;
-        }
-
-        .formula-breakdown-box strong {
-            color: var(--text-main);
-        }
-
-        .action-row {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 10px;
-        }
-
-        .btn {
-            height: 48px;
-            border-radius: var(--radius-md);
-            font-size: 0.93rem;
-            font-weight: 700;
-            font-family: inherit;
-            cursor: pointer;
-            border: none;
-            transition: all 0.15s ease;
-        }
-
-        .btn-primary {
-            background-color: var(--text-main);
-            color: #ffffff;
-        }
-
-        .btn-primary:hover {
-            background-color: #1e293b;
-        }
-
-        .btn-secondary {
-            background-color: var(--bg-subtle);
-            color: var(--text-sub);
-        }
-
-        .btn-secondary:hover {
-            background-color: #e2e8f0;
-            color: var(--text-main);
-        }
-
-        /* =========================================
-           6. SEO 안내, 표, FAQ, 교차 링크
-           ========================================= */
-        .table-wrap {
-            overflow-x: auto;
-        }
-
-        .guide-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85rem;
-            min-width: 440px;
-        }
-
-        .guide-table th, .guide-table td {
-            border: 1px solid var(--border);
-            padding: 10px 12px;
-            text-align: left;
-        }
-
-        .guide-table th {
-            background-color: var(--bg-subtle);
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .guide-table td {
-            background-color: #ffffff;
-            color: var(--text-sub);
-        }
-
-        .info-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .info-block {
-            background-color: #f8fafc;
-            border-radius: var(--radius-md);
-            padding: 16px;
-            border-left: 4px solid var(--primary);
-        }
-
-        .info-block h3 {
-            font-size: 0.95rem;
-            font-weight: 800;
-            margin-bottom: 6px;
-            color: var(--text-main);
-        }
-
-        .info-block p {
-            font-size: 0.87rem;
-            color: var(--text-sub);
-            margin-bottom: 4px;
-        }
-
-        .info-block p:last-child {
-            margin-bottom: 0;
-        }
-
-        .formula-pill {
-            display: inline-block;
-            background-color: #ffffff;
-            border: 1px solid var(--border);
-            padding: 6px 10px;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 0.83rem;
-            color: var(--primary);
-            margin: 6px 0;
-        }
-
-        .faq-item {
-            border-bottom: 1px solid var(--border);
-        }
-
-        .faq-item:last-child {
-            border-bottom: none;
-        }
-
-        .faq-question {
-            width: 100%;
-            background: none;
-            border: none;
-            padding: 15px 4px;
-            text-align: left;
-            font-family: inherit;
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: var(--text-main);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .faq-icon {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            transition: transform 0.2s ease;
-            flex-shrink: 0;
-        }
-
-        .faq-item.open .faq-icon {
-            transform: rotate(180deg);
-            color: var(--primary);
-        }
-
-        .faq-answer {
-            display: none;
-            padding: 0 4px 15px;
-            font-size: 0.87rem;
-            color: var(--text-sub);
-            line-height: 1.65;
-        }
-
-        .faq-item.open .faq-answer {
-            display: block;
-        }
-
-        /* 교차 링크 카드 그리드 */
-        .cross-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .cross-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 8px;
-            background: #ffffff;
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 18px;
-            text-decoration: none;
-            color: var(--text-main);
-            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .cross-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--primary);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
-        }
-
-        .cross-tag {
-            display: inline-block;
-            width: fit-content;
-            font-size: 0.74rem;
-            font-weight: 800;
-            padding: 3px 9px;
-            border-radius: 999px;
-            background-color: var(--primary-light);
-            color: var(--primary);
-        }
-
-        .cross-title {
-            font-size: 0.96rem;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .cross-desc {
-            font-size: 0.82rem;
-            color: var(--text-sub);
-        }
-
-        /* =========================================
-           7. 푸터, 토스트, 모달
-           ========================================= */
-        footer {
-            text-align: center;
-            padding: 20px 8px 12px;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
-
-        .disclaimer {
-            background-color: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 14px;
-            margin-bottom: 16px;
-            text-align: left;
-            line-height: 1.55;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            margin-bottom: 10px;
-        }
-
-        .footer-link-btn {
-            background: none;
-            border: none;
-            color: var(--text-sub);
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: underline;
-            font-family: inherit;
-        }
-
-        .footer-link-btn:hover {
-            color: var(--primary);
-        }
-
-        .toast {
-            position: fixed;
-            bottom: 28px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background-color: #0f172a;
-            color: #ffffff;
-            padding: 12px 20px;
-            border-radius: 999px;
-            font-size: 0.86rem;
-            font-weight: 600;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s, transform 0.25s;
-            z-index: 1000;
-            white-space: nowrap;
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background-color: rgba(15, 23, 42, 0.55);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 1100;
-        }
-
-        .modal-overlay.open {
-            display: flex;
-        }
-
-        .modal-content {
-            background-color: #ffffff;
-            border-radius: var(--radius-lg);
-            max-width: 480px;
-            width: 100%;
-            max-height: 82vh;
-            overflow-y: auto;
-            padding: 24px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .modal-header h3 {
-            font-size: 1.05rem;
-            font-weight: 800;
-        }
-
-        .modal-close {
-            background: none;
-            border: none;
-            font-size: 1.4rem;
-            color: var(--text-muted);
-            cursor: pointer;
-            line-height: 1;
-            padding: 4px;
-        }
-
-        .modal-body {
-            font-size: 0.88rem;
-            color: var(--text-sub);
-            line-height: 1.65;
-        }
-
-        .modal-body p {
-            margin-bottom: 10px;
-        }
-
-        @media (max-width: 560px) {
-            .card {
-                padding: 18px;
-            }
-            header h1 {
-                font-size: 1.36rem;
-            }
-            .date-grid, .two-col-grid, .cross-grid {
-                grid-template-columns: 1fr;
-            }
-            .result-main-amount {
-                font-size: 1.85rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 알바·직장인 연차 발생일수 &amp; 연차수당 계산기 | 알바머니 계산기</title>
+  <meta name="description" content="입사일·근로시간 기준 연차 발생일수, 단시간 알바 비례연차 및 미사용 연차수당을 간편하게 계산해 보세요." />
+  <link rel="canonical" href="https://albany.veloper739.workers.dev/annual.html" />
+  <meta property="og:title" content="2027 알바·직장인 연차 발생일수 &amp; 연차수당 계산기 | 알바머니 계산기" />
+  <meta property="og:description" content="입사일·근로시간 기준 연차 발생일수, 단시간 알바 비례연차 및 미사용 연차수당을 간편하게 계산해 보세요." />
+  <meta property="og:url" content="https://albany.veloper739.workers.dev/annual.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="알바머니 계산기" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="google-site-verification" content="PFSkgcuZs6E9nQ3u14SkePTvflZWKGtwnzgZR9XrPmI" />
+  <meta name="naver-site-verification" content="022ff2f648c91a23c7871fee63527d90e8aa2870" />
+
+  <!-- 웹폰트 (오프라인 및 로드 실패 시 시스템 폰트 자동 폴백) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       1. 디자인 토큰 및 기본 스타일
+       ========================================= */
+    :root {
+      --bg-page: #f5f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #047857;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #b45309;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #dc2626;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.045);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.035);
+      --font-sans: 'Noto Sans KR', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    /* =========================================
+       2. 상단 고정 허브 네비게이션 바
+       ========================================= */
+    .hub-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hub-nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hub-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hub-brand-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+    }
+
+    .hub-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .hub-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hub-link {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding: 7px 13px;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .hub-link:hover {
+      background-color: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .hub-link.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.24);
+    }
+
+    /* =========================================
+       3. 메인 컨테이너 & 히어로 헤더
+       ========================================= */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header.hero-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .chip-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .hero-chip {
+      display: inline-block;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    header.hero-header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    header.hero-header p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      letter-spacing: -0.015em;
+    }
+
+    /* =========================================
+       4. 적용 대상 배너 & 토글 / 세그먼트
+       ========================================= */
+    .eligibility-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .elig-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .elig-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background-color: #cbd5e1;
+      border-radius: 999px;
+      transition: background-color 0.2s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .segment-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 11px 8px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background-color: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* =========================================
+       5. 폼 입력 요소
+       ========================================= */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 7px;
+    }
+
+    .form-hint {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      height: 46px;
+      padding: 0 13px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field-input:focus, .field-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .field-input.has-unit {
+      padding-right: 46px;
+      text-align: right;
+    }
+
+    .input-unit {
+      position: absolute;
+      right: 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .quick-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .quick-btn {
+      background-color: var(--bg-subtle);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quick-btn:hover {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .weekly-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+    }
+
+    .weekly-meta-text {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .status-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-badge.ok {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status-badge.warn {
+      background-color: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .status-badge.danger {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-sub {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .used-row {
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 8px;
+    }
+
+    .helper-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* 알림/경고 박스 */
+    .notice-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      line-height: 1.58;
+      margin-top: 12px;
+    }
+
+    .notice-box.info {
+      background-color: var(--primary-light);
+      color: #1e40af;
+      border: 1px solid var(--primary-border);
+    }
+
+    .notice-box.warning {
+      background-color: var(--warning-bg);
+      color: var(--warning-text);
+      border: 1px solid var(--warning-border);
+    }
+
+    .notice-box.danger {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    /* =========================================
+       6. 실시간 결과 카드 영역
+       ========================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background-color: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-card.primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .kpi-card.primary .kpi-label {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .kpi-value {
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .kpi-card.primary .kpi-value {
+      color: #ffffff;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .kpi-card.primary .kpi-sub {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .detail-item {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .detail-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .detail-value {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .detail-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .formula-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .formula-box strong {
+      color: var(--text-main);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      height: 48px;
+      border-radius: var(--radius-md);
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--text-main);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #1e293b;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-subtle);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    /* =========================================
+       7. 테이블 (타임라인 / 가이드)
+       ========================================= */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 480px;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background-color: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .data-table td {
+      background-color: #ffffff;
+      color: var(--text-sub);
+    }
+
+    .data-table td.num, .data-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-table tr.row-highlight td {
+      background-color: var(--primary-light);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .row-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .row-tag.granted {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .row-tag.pending {
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .row-tag.unmet {
+      background-color: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    /* =========================================
+       8. 허브 교차 이동 카드, 가이드, FAQ
+       ========================================= */
+    .cross-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cross-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background-color: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cross-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+    }
+
+    .cross-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .cross-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .cross-desc {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-block {
+      background-color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .info-block h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .info-block p {
+      font-size: 0.87rem;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .info-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .formula-pill {
+      display: inline-block;
+      background-color: #ffffff;
+      border: 1px solid var(--primary-border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.83rem;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+
+    /* FAQ 아코디언 */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 15px 4px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-icon {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 4px 15px;
+      font-size: 0.87rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* =========================================
+       9. 푸터, 토스트, 모달
+       ========================================= */
+    footer {
+      text-align: center;
+      padding: 20px 8px 12px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-email {
+      margin: 6px 0 10px;
+    }
+
+    .footer-email a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-btn {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+
+    .footer-btn:hover {
+      color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 1000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 500px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+    }
+
+    .modal-body {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+
+    .modal-body p {
+      margin-bottom: 10px;
+    }
+
+    .email-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .email-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .email-copy-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .email-copy-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    /* 반응형 조정 (360px ~ 1200px) */
+    @media (max-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .card {
+        padding: 18px;
+      }
+      header.hero-header h1 {
+        font-size: 1.38rem;
+      }
+      .grid-2, .detail-grid, .cross-grid {
+        grid-template-columns: 1fr;
+      }
+      .used-row {
+        grid-template-columns: 1fr 112px;
+      }
+      .hub-nav-inner {
+        padding: 10px 14px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<!-- 상단 고정 허브 네비게이션 -->
-<nav class="hub-nav" aria-label="도구 이동 메뉴">
+  <!-- 상단 고정 3탭 허브 네비게이션 바 -->
+  <nav class="hub-nav" aria-label="알바머니 계산기 허브 메뉴">
     <div class="hub-nav-inner">
-        <a href="index.html" class="hub-brand">
-            <span class="hub-brand-dot"></span>
-            알바·급여 계산기 허브
-        </a>
-        <div class="hub-links">
-            <a href="index.html" class="hub-link">주휴·실수령액</a>
-            <a href="severance.html" class="hub-link">퇴직금·추가수당</a>
-            <a href="annual.html" class="hub-link active" aria-current="page">연차·연차수당</a>
-        </div>
+      <a href="index.html" class="hub-brand">
+        <span class="hub-brand-icon" aria-hidden="true">₩</span>
+        알바머니 계산기
+      </a>
+      <div class="hub-links">
+        <a href="index.html" class="hub-link">주휴·실수령액</a>
+        <a href="severance.html" class="hub-link">퇴직금·수당</a>
+        <a href="annual.html" class="hub-link active" aria-current="page">연차·연차수당</a>
+      </div>
     </div>
-</nav>
+  </nav>
 
-<div class="container">
-    <!-- 헤더 -->
-    <header>
-        <span class="badge-year">2027 최저시급 10,700원 · 근로기준법 제60조 반영</span>
-        <h1>알바·직장인 연차 발생일수 &amp; 연차수당 계산기</h1>
-        <p>입사일과 급여 조건만 입력하면 법정 연차, 알바 비례 연차, 미사용 연차수당을 즉시 계산합니다.</p>
+  <div class="container">
+    <!-- 1. 히어로 헤더 -->
+    <header class="hero-header">
+      <div class="chip-row">
+        <span class="hero-chip">5인 이상 사업장 기준</span>
+        <span class="hero-chip">주 15시간 이상</span>
+        <span class="hero-chip">실시간 자동 계산</span>
+      </div>
+      <h1>2027 알바·직장인 연차 &amp; 연차수당 계산기</h1>
+      <p>입사일과 근로시간만 입력하면 법정 연차, 단시간 비례연차, 미사용 연차수당을 한눈에 확인합니다.</p>
     </header>
 
     <main>
-        <!-- 입력 카드 -->
-        <section class="card" aria-label="연차 조건 입력">
-            <!-- 1. 사업장 규모 토글 -->
-            <div class="form-group">
-                <label class="form-label">
-                    <span>사업장 상시 근로자 수</span>
-                </label>
-                <div class="segment-2" id="sizeSegment">
-                    <button type="button" class="seg-btn active" data-size="over5">5인 이상 사업장 (연차 적용)</button>
-                    <button type="button" class="seg-btn" data-size="under5">5인 미만 사업장 (법정 연차 미적용)</button>
-                </div>
-                <div id="under5Warning" class="notice-box warning" style="display: none;">
-                    <strong>5인 미만 사업장 안내:</strong> 근로기준법상 상시 5인 미만 사업장은 법정 유급 연차휴가 의무가 적용되지 않습니다. 아래 계산 결과는 <strong>참고용 모의 계산</strong>으로 확인해 주세요.
-                </div>
+      <!-- 2. 입력 폼 카드 -->
+      <section class="card" aria-label="연차 계산 조건 입력">
+        <!-- 상시근로자 5인 이상 사업장 토글 -->
+        <div class="eligibility-bar">
+          <div>
+            <div class="elig-title">상시근로자 5인 이상 사업장</div>
+            <div class="elig-desc">근로기준법 제60조 유급 연차휴가 법정 적용 기준</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="isOver5" checked aria-label="상시근로자 5인 이상 사업장 여부" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div id="under5Warning" class="notice-box warning" style="display: none; margin-top: -6px; margin-bottom: 16px;">
+          <strong>법정 연차 미적용 안내:</strong> 상시근로자 5인 미만 사업장은 근로기준법상 법정 연차휴가 및 미사용 연차수당 의무 발생 대상에서 제외됩니다. 아래 수치는 <strong>참고용 모의 계산 결과</strong>입니다.
+        </div>
+
+        <!-- 근로 유형 세그먼트 -->
+        <div class="form-group">
+          <div class="form-label"><span>근로 유형 선택</span></div>
+          <div class="segment-2" id="workerTypeSeg" role="group" aria-label="근로 유형 선택">
+            <button type="button" class="seg-btn active" data-type="fulltime">일반 근로자 (주 40시간)</button>
+            <button type="button" class="seg-btn" data-type="parttime">단시간 근로자·알바 (주 15~40시간 미만)</button>
+          </div>
+        </div>
+
+        <!-- 입사일 / 기준일(퇴사일) -->
+        <div class="form-group">
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="startDate">입사일</label>
+              <input type="date" id="startDate" class="field-input" value="2025-11-01" />
             </div>
-
-            <!-- 2. 근로 형태 탭 -->
-            <div class="main-tabs" role="tablist">
-                <button type="button" class="main-tab-btn active" data-emp="fulltime" role="tab" aria-selected="true">일반 근로자 (주 40시간)</button>
-                <button type="button" class="main-tab-btn" data-emp="parttime" role="tab" aria-selected="false">단시간 알바 (주 15~39시간 비례)</button>
+            <div>
+              <label class="form-label" for="targetDate">기준일 / 퇴사일</label>
+              <input type="date" id="targetDate" class="field-input" value="2026-12-17" />
+              <div class="quick-btn-row">
+                <button type="button" class="quick-btn" id="btnQuickToday">오늘</button>
+                <button type="button" class="quick-btn" id="btnQuick365">1년 딱(365일)</button>
+                <button type="button" class="quick-btn" id="btnQuick366">1년+1일(366일)</button>
+              </div>
             </div>
+          </div>
+        </div>
 
-            <!-- 3. 입사일 & 기준일/퇴사 예정일 (공통) -->
-            <div class="form-group">
-                <label class="form-label">
-                    <span>근무 기간 (입사일 ~ 기준일/퇴사 예정일)</span>
-                </label>
-                <div class="date-grid">
-                    <div>
-                        <span class="sub-field-label">입사일</span>
-                        <input type="date" id="startDate" class="text-input" value="2025-12-17" aria-label="입사일">
-                    </div>
-                    <div>
-                        <span class="sub-field-label">기준일 / 퇴사 예정일</span>
-                        <input type="date" id="endDate" class="text-input" value="2026-12-17" aria-label="기준일 또는 퇴사 예정일">
-                    </div>
-                </div>
-                <div class="tenure-bar">
-                    <span class="tenure-text" id="tenureSummary">근속기간: 1년 0개월 0일 (총 365일)</span>
-                    <span class="tenure-badge" id="tenureMonthsBadge">개근 기준 12개월</span>
-                </div>
+        <!-- 기준일 구분 -->
+        <div class="form-group">
+          <div class="form-label"><span>기준일 구분</span></div>
+          <div class="segment-2" id="statusSeg" role="group" aria-label="기준일 구분">
+            <button type="button" class="seg-btn active" data-status="working">현재 재직 중</button>
+            <button type="button" class="seg-btn" data-status="retired">퇴사 예정·퇴사 완료</button>
+          </div>
+        </div>
+
+        <!-- 1주 소정근로일수 / 1일 소정근로시간 -->
+        <div class="form-group">
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="daysPerWeek">1주 소정근로일수</label>
+              <select id="daysPerWeek" class="field-select">
+                <option value="1">주 1일</option>
+                <option value="2">주 2일</option>
+                <option value="3">주 3일</option>
+                <option value="4">주 4일</option>
+                <option value="5" selected>주 5일</option>
+                <option value="6">주 6일</option>
+              </select>
             </div>
-
-            <!-- =========================================
-                 TAB A: 일반 근로자 (주 40시간)
-                 ========================================= -->
-            <div id="panel-fulltime" class="tab-panel active" role="tabpanel">
-                <div class="form-group">
-                    <label class="form-label">
-                        <span>급여 입력 방식</span>
-                    </label>
-                    <div class="segment-2" id="wageModeSegment">
-                        <button type="button" class="seg-btn active" data-wmode="hourly">시급 기준</button>
-                        <button type="button" class="seg-btn" data-wmode="monthly">월 통상임금 기준</button>
-                    </div>
-                </div>
-
-                <!-- 시급 기준 입력 -->
-                <div id="ftHourlyWrap" class="form-group">
-                    <div class="two-col-grid">
-                        <div>
-                            <span class="sub-field-label">시급</span>
-                            <div class="input-wrapper">
-                                <input type="text" id="ftHourlyWage" class="text-input has-unit" inputmode="numeric" value="10,700" aria-label="일반 근로자 시급">
-                                <span class="input-unit">원</span>
-                            </div>
-                        </div>
-                        <div>
-                            <span class="sub-field-label">1일 소정근로시간</span>
-                            <div class="input-wrapper">
-                                <input type="number" id="ftDailyHours" class="text-input has-unit" value="8" min="1" max="12" step="0.5" aria-label="1일 소정근로시간">
-                                <span class="input-unit">시간</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="preset-row">
-                        <button type="button" class="preset-btn active" id="ftMinWageBtn">2027 최저시급 10,700원</button>
-                    </div>
-                </div>
-
-                <!-- 월 통상임금 기준 입력 -->
-                <div id="ftMonthlyWrap" class="form-group" style="display: none;">
-                    <label class="form-label" for="ftMonthlyWage">
-                        <span>월 통상임금 (세전 · 고정수당 포함)</span>
-                        <span class="form-hint">1일 통상임금 = 월 통상임금 ÷ 209 × 8</span>
-                    </label>
-                    <div class="input-wrapper">
-                        <input type="text" id="ftMonthlyWage" class="text-input has-unit" inputmode="numeric" value="2,236,300" aria-label="월 통상임금">
-                        <span class="input-unit">원</span>
-                    </div>
-                </div>
-
-                <!-- 이미 사용한 연차 (일) -->
-                <div class="form-group">
-                    <label class="form-label" for="ftUsedDays">
-                        <span>이미 사용한 연차</span>
-                        <span class="form-hint">반차는 0.5일 단위로 입력</span>
-                    </label>
-                    <div class="input-wrapper">
-                        <input type="number" id="ftUsedDays" class="text-input has-unit" value="0" min="0" step="0.5" aria-label="사용한 연차 일수">
-                        <span class="input-unit">일</span>
-                    </div>
-                </div>
+            <div>
+              <label class="form-label" for="hoursPerDay">1일 소정근로시간</label>
+              <div class="input-wrap">
+                <input type="number" id="hoursPerDay" class="field-input has-unit" value="8" min="0" max="24" step="0.5" />
+                <span class="input-unit">시간</span>
+              </div>
             </div>
+          </div>
+          <div class="weekly-meta-bar">
+            <span class="weekly-meta-text" id="weeklyHoursSummary">주 소정근로시간: 40.0시간 (주 5일 × 8.0시간)</span>
+            <span class="status-badge ok" id="weeklyHoursBadge">주 15시간 이상 충족</span>
+          </div>
+        </div>
 
-            <!-- =========================================
-                 TAB B: 단시간 알바 (주 15~39시간 비례 연차)
-                 ========================================= -->
-            <div id="panel-parttime" class="tab-panel" role="tabpanel">
-                <div class="form-group">
-                    <div class="two-col-grid">
-                        <div>
-                            <span class="sub-field-label">주 소정근로시간 (주 15시간 이상)</span>
-                            <div class="input-wrapper">
-                                <input type="number" id="ptWeeklyHours" class="text-input has-unit" value="20" min="0" max="40" step="0.5" aria-label="주 소정근로시간">
-                                <span class="input-unit">시간</span>
-                            </div>
-                        </div>
-                        <div>
-                            <span class="sub-field-label">시급</span>
-                            <div class="input-wrapper">
-                                <input type="text" id="ptHourlyWage" class="text-input has-unit" inputmode="numeric" value="10,700" aria-label="단시간 알바 시급">
-                                <span class="input-unit">원</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="preset-row">
-                        <button type="button" class="preset-btn active" id="ptMinWageBtn">2027 최저시급 10,700원</button>
-                    </div>
-                    <div id="ptUnder15Warning" class="notice-box danger" style="display: none;">
-                        <strong>초단시간 근로자(주 15시간 미만) 안내:</strong> 4주 평균 주 소정근로시간이 15시간 미만인 경우 근로기준법상 법정 연차휴가 지급 대상에서 제외됩니다.
-                    </div>
-                </div>
+        <!-- 통상시급 -->
+        <div class="form-group">
+          <label class="form-label" for="hourlyWage">
+            <span>통상시급 (원)</span>
+            <span class="form-hint">연차수당 산정 기준</span>
+          </label>
+          <div class="input-wrap">
+            <input type="number" id="hourlyWage" class="field-input has-unit" value="10000" min="0" step="10" />
+            <span class="input-unit">원</span>
+          </div>
+          <p class="helper-text">
+            본인의 통상시급을 입력하세요. 적용 연도의 법정 최저임금은 최저임금위원회·고용노동부 고시 기준을 확인하세요.
+          </p>
+        </div>
 
-                <!-- 이미 사용한 연차 (시간) -->
-                <div class="form-group">
-                    <label class="form-label" for="ptUsedHours">
-                        <span>이미 사용한 연차 (시간 단위)</span>
-                        <span class="form-hint">단시간 근로자 연차는 시간 단위로 산정</span>
-                    </label>
-                    <div class="input-wrapper">
-                        <input type="number" id="ptUsedHours" class="text-input has-unit" value="0" min="0" step="0.5" aria-label="사용한 연차 시간">
-                        <span class="input-unit">시간</span>
-                    </div>
-                </div>
+        <!-- 기사용 연차 -->
+        <div class="form-group">
+          <label class="form-label" for="usedAnnual">
+            <span>기사용 연차</span>
+            <span class="form-hint">이미 사용한 연차(반차 0.5일 등)</span>
+          </label>
+          <div class="used-row">
+            <div class="input-wrap">
+              <input type="number" id="usedAnnual" class="field-input has-unit" value="0" min="0" step="0.5" />
+              <span class="input-unit" id="usedUnitLabel">일</span>
             </div>
-        </section>
+            <select id="usedUnit" class="field-select" aria-label="기사용 연차 단위">
+              <option value="days" selected>일 단위</option>
+              <option value="hours">시간 단위</option>
+            </select>
+          </div>
+        </div>
 
-        <!-- 결과 카드 -->
-        <section class="card" aria-label="연차 및 연차수당 계산 결과">
-            <div class="result-hero" id="resultHero">
-                <div class="result-hero-top">
-                    <span id="heroLabel">예상 미사용 연차수당 (세전)</span>
-                    <span class="status-pill ok" id="resultStatusBadge">법정 연차 적용</span>
-                </div>
-                <div class="result-main-amount" id="allowanceDisplay">0원</div>
-                <div class="result-sub-note" id="heroSubNote">미사용 연차 기준 예상 지급액입니다.</div>
+        <!-- 체크박스 옵션 -->
+        <div class="form-group" style="display: flex; flex-direction: column; gap: 10px;">
+          <label class="check-row">
+            <input type="checkbox" id="attendanceOk" checked />
+            <span>
+              출근율 80% 이상 / 1년 미만 매월 개근 여부 충족
+              <span class="check-sub">해제 시 법정 연차 및 월차 발생분이 0으로 계산됩니다.</span>
+            </span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="includeFirstYear" checked />
+            <span>
+              1년 미만 월차(최대 11일분) 미사용 수당 포함
+              <span class="check-sub">퇴사 또는 1년차 정산 시 월차 미사용분을 함께 합산합니다.</span>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 3. 실시간 결과 카드 -->
+      <section class="card" aria-label="연차 및 연차수당 계산 결과">
+        <h2 class="section-title">계산 결과 요약</h2>
+
+        <!-- 3열 핵심 KPI 카드 -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">총 발생 연차</div>
+            <div class="kpi-value" id="kpiTotalGranted">0.0일</div>
+            <div class="kpi-sub" id="kpiTotalGrantedSub">0.0시간</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">정산 대상 미사용 연차</div>
+            <div class="kpi-value" id="kpiRemaining">0.0일</div>
+            <div class="kpi-sub" id="kpiRemainingSub">기사용 0.0시간 차감 후</div>
+          </div>
+
+          <div class="kpi-card primary">
+            <div class="kpi-label" id="kpiAllowanceLabel">예상 미사용 연차수당</div>
+            <div class="kpi-value" id="kpiAllowance">0원</div>
+            <div class="kpi-sub" id="kpiAllowanceSub">0.0시간 × 10,000원</div>
+          </div>
+        </div>
+
+        <!-- 상세 분석 그리드 -->
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="detail-label">총 재직일수 (시작·종료일 포함)</div>
+            <div class="detail-value" id="detTotalDays">0일</div>
+            <div class="detail-sub" id="detTenure">만 0년 0개월</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">1년 미만 월차 발생분 (최대 11개월)</div>
+            <div class="detail-value" id="detMonthly">0.0일 (0.0시간)</div>
+            <div class="detail-sub" id="detMonthlySub">개근 0개월 기준</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">만 1년 이상 연차 발생분</div>
+            <div class="detail-value" id="detAnnual">0.0일 (0.0시간)</div>
+            <div class="detail-sub" id="detAnnualSub">재직 366일째부터 15일 부여</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">적용 1일 환산 시간 / 통상시급</div>
+            <div class="detail-value" id="detDailyUnit">8.0시간 / 10,000원</div>
+            <div class="detail-sub" id="detWorkerMode">일반 근로자 (주 40시간)</div>
+          </div>
+        </div>
+
+        <!-- 비례연차 / 계산 공식 박스 -->
+        <div class="formula-box" id="formulaBox">
+          계산 공식 상세가 표시됩니다.
+        </div>
+
+        <!-- 365일 vs 366일 판례 및 행정해석 안내 -->
+        <div class="notice-box info" id="boundaryNotice">
+          <strong>1년 딱(365일) 퇴사 vs 1년 초과(366일째) 재직 차이 안내:</strong><br />
+          대법원 판례(2021다227100) 및 변경된 고용노동부 행정해석에 따라 <strong>만 1년(365일)까지만 근무하고 퇴사</strong>하면 1년 미만 월차 최대 <strong>11일</strong>까지만 발생하며 2년차 연차 15일은 생기지 않습니다. <strong>만 1년을 하루라도 초과해(366일째)</strong> 근로관계가 유지되어야 비로소 15일이 추가 발생합니다.
+        </div>
+
+        <!-- 청구 시점 및 14일 지급 안내 -->
+        <div class="notice-box warning" style="margin-top: 10px;">
+          <strong>연차수당 청구 시점 및 지급 기한:</strong> 재직 중에는 연차 사용 기간(발생일로부터 1년) 만료 다음 날 청구권이 생기며, <strong>퇴사 시에는 퇴사일로부터 14일 이내</strong>에 미사용 연차수당을 정산받아야 합니다.
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="copyResultBtn">계산 결과 복사</button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
+        </div>
+      </section>
+
+      <!-- 4. 연차 발생 타임라인 / 연도별 상세 표 -->
+      <section class="card" aria-label="연차 발생 타임라인">
+        <h2 class="section-title">연차 발생 타임라인 (연도별 상세)</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>발생 예정일</th>
+                <th class="num">부여 일수(통상)</th>
+                <th class="num">실제 부여(일/시간)</th>
+                <th>상태</th>
+              </tr>
+            </thead>
+            <tbody id="timelineBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. 허브 교차 이동 카드 (index.html, severance.html) -->
+      <section class="cross-grid" aria-label="다른 계산기 바로가기">
+        <a href="index.html" class="cross-card">
+          <span class="cross-tag">1호기 계산기</span>
+          <span class="cross-title">주휴수당 · 실수령액 계산기 →</span>
+          <span class="cross-desc">시급과 근무시간으로 주휴수당, 3.3%, 4대보험 실수령액을 즉시 비교하세요.</span>
+        </a>
+        <a href="severance.html" class="cross-card">
+          <span class="cross-tag">2호기 계산기</span>
+          <span class="cross-title">퇴직금 · 야간·연장·휴일수당 계산기 →</span>
+          <span class="cross-desc">평균임금·통상임금 비교 퇴직금과 5인 이상·미만 가산수당을 계산하세요.</span>
+        </a>
+      </section>
+
+      <!-- 6. SEO 가이드 섹션 -->
+      <section class="card" aria-label="연차 계산 핵심 가이드">
+        <h2 class="section-title">알바·직장인 연차 계산 핵심 가이드</h2>
+        <div class="info-list">
+          <div class="info-block">
+            <h3>1. 법정 연차 발생 조건 (근로기준법 제60조)</h3>
+            <p>① 상시근로자 <strong>5인 이상 사업장</strong>일 것</p>
+            <p>② 4주 평균 <strong>1주 소정근로시간이 15시간 이상</strong>일 것</p>
+            <p>③ 1년 미만 기간은 <strong>1개월 개근 시 1일(최대 11일)</strong>, 만 1년 이상은 전년도 <strong>출근율 80% 이상</strong> 시 15일(최초 1년 초과 매 2년마다 +1일, 최대 25일 상한)이 발생합니다.</p>
+          </div>
+
+          <div class="info-block">
+            <h3>2. 365일 퇴사 vs 366일 재직 기준</h3>
+            <p>만 1년(365일)까지만 채우고 퇴직하는 경우 대법원 판례(2021다227100)에 따라 15일 연차는 발생하지 않고 월차 최대 11일만 인정됩니다. 만 1년을 하루라도 초과(366일째)해 재직해야 15일이 추가로 부여됩니다.</p>
+          </div>
+
+          <div class="info-block">
+            <h3>3. 단시간 알바 비례연차 공식 &amp; 예시</h3>
+            <div class="formula-pill">통상 연차일수 × (주 소정근로시간 ÷ 40시간) × 8시간</div>
+            <div class="table-wrap" style="margin-top: 8px;">
+              <table class="data-table" style="min-width: 420px;">
+                <thead>
+                  <tr>
+                    <th>주 소정근로시간</th>
+                    <th class="num">통상 11일(월차) 기준</th>
+                    <th class="num">통상 15일(1년) 기준</th>
+                    <th class="num">통상 26일(합계) 기준</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>주 15시간</strong></td>
+                    <td class="num">33.0시간</td>
+                    <td class="num">45.0시간</td>
+                    <td class="num">78.0시간</td>
+                  </tr>
+                  <tr>
+                    <td><strong>주 20시간</strong></td>
+                    <td class="num">44.0시간</td>
+                    <td class="num">60.0시간</td>
+                    <td class="num">104.0시간</td>
+                  </tr>
+                  <tr>
+                    <td><strong>주 30시간</strong></td>
+                    <td class="num">66.0시간</td>
+                    <td class="num">90.0시간</td>
+                    <td class="num">156.0시간</td>
+                  </tr>
+                  <tr>
+                    <td><strong>주 40시간 (일반)</strong></td>
+                    <td class="num">88.0시간 (11일)</td>
+                    <td class="num">120.0시간 (15일)</td>
+                    <td class="num">208.0시간 (26일)</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
+          </div>
 
-            <div class="breakdown-grid">
-                <div class="breakdown-item">
-                    <div class="bd-label" id="lblGranted">발생 연차</div>
-                    <div class="bd-value emerald" id="valGranted">0일</div>
-                </div>
-                <div class="breakdown-item">
-                    <div class="bd-label" id="lblRemaining">잔여(미사용) 연차</div>
-                    <div class="bd-value primary" id="valRemaining">0일</div>
-                </div>
-                <div class="breakdown-item">
-                    <div class="bd-label" id="lblUnitWage">1일 통상임금</div>
-                    <div class="bd-value" id="valUnitWage">0원</div>
-                </div>
-                <div class="breakdown-item">
-                    <div class="bd-label">연차 발생 구분</div>
-                    <div class="bd-value" id="valGrantType">1년 이상 연차</div>
-                </div>
+          <div class="info-block">
+            <h3>4. 연차수당 공식 및 연차 사용촉진제도</h3>
+            <p><strong>미사용 연차수당 공식:</strong> 미사용 연차 시간 × 통상시급 (일반 주 40시간 근로자는 미사용 일수 × 8시간 × 통상시급).</p>
+            <p><strong>연차 사용촉진제도(제61조):</strong> 회사가 법정 기한에 맞춰 서면으로 연차 사용을 촉구하고 시기를 지정했음에도 근로자가 사용하지 않았다면 미사용 연차수당 지급 의무가 면제될 수 있습니다. 단, 구두 통보 등 절차를 어겼다면 수당을 청구할 수 있습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ 아코디언 6개 -->
+      <section class="card" aria-label="자주 묻는 질문">
+        <h2 class="section-title">자주 묻는 질문 (FAQ)</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Q1. 1년 딱 채우고 퇴사하면 26일인가요, 11일인가요?</span>
+              <span class="faq-icon">▼</span>
+            </button>
+            <div class="faq-a">
+              대법원 판례(2021다227100) 및 고용노동부 행정해석에 따라 <strong>딱 1년(365일)만 채우고 퇴사</strong>하면 1년 미만 월차 최대 <strong>11일</strong>만 인정됩니다. 만 1년을 하루라도 초과(366일째)해 재직해야 2년차 연차 15일이 추가되어 최대 26일(11일+15일)이 됩니다.
             </div>
+          </div>
 
-            <!-- 적용 공식 및 1년 경계일 대법원 판례 안내 -->
-            <div class="formula-breakdown-box" id="formulaBox">
-                계산 공식 상세가 여기에 표시됩니다.
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Q2. 주 15시간 미만 알바도 연차가 있나요?</span>
+              <span class="faq-icon">▼</span>
+            </button>
+            <div class="faq-a">
+              아니요. 4주간을 평균하여 1주 소정근로시간이 15시간 미만인 초단시간 근로자는 근로기준법 제18조 제3항에 따라 법정 연차휴가 및 미사용 연차수당 적용 대상에서 제외됩니다.
             </div>
+          </div>
 
-            <div class="notice-box info" id="boundaryNote">
-                <strong>1년 경계일(365일) 대법원 판례 핵심 안내:</strong><br>
-                ① <strong>1년 미만 기간(1년차):</strong> 1개월 개근 시 1일씩 최대 <strong>11일</strong>의 월차가 발생합니다.<br>
-                ② <strong>만 1년 초과 근속 시:</strong> 대법원 판례(2021다227100)에 따라 <strong>딱 365일(1년)만 채우고 퇴사</strong>하면 1년 미만 월차 최대 11일까지만 인정되며, <strong>만 1년을 하루라도 초과해(366일 이상)</strong> 근로관계가 유지되어야 비로소 2년차 연차 <strong>15일</strong>이 추가 발생합니다.
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Q3. 5인 미만 사업장은요?</span>
+              <span class="faq-icon">▼</span>
+            </button>
+            <div class="faq-a">
+              상시근로자 5인 미만 사업장은 근로기준법 제60조(연차 유급휴가)가 적용되지 않아 법정 연차 및 연차수당 지급 의무가 없습니다. (단, 주휴수당과 퇴직금은 5인 미만 사업장에도 동일하게 적용됩니다.)
             </div>
+          </div>
 
-            <div class="action-row" style="margin-top: 16px;">
-                <button type="button" class="btn btn-primary" id="copyBtn">결과 복사하기</button>
-                <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Q4. 지각·조퇴가 있으면 출근율에 영향이 있나요?</span>
+              <span class="faq-icon">▼</span>
+            </button>
+            <div class="faq-a">
+              아니요. 지각이나 조퇴는 해당 날짜에 출근한 것으로 보므로 결근으로 취급되지 않으며, 1년 미만 월차 개근 여부나 1년 이상 출근율 80% 산정에 영향을 주지 않습니다.
             </div>
-        </section>
+          </div>
 
-        <!-- SEO 안내 1: 근속연수별 법정 연차 발생 기준표 -->
-        <section class="card" aria-label="근속연수별 법정 연차 발생 기준표">
-            <h2 class="section-title">근속연수별 법정 연차 발생 기준표 (근로기준법 제60조)</h2>
-            <div class="table-wrap">
-                <table class="guide-table">
-                    <thead>
-                        <tr>
-                            <th>근속기간</th>
-                            <th>발생 연차일수</th>
-                            <th>산정 기준 및 비고</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>1년 미만</strong></td>
-                            <td>최대 <strong>11일</strong></td>
-                            <td>1개월 개근 시 1일 발생 (최대 11개월분)</td>
-                        </tr>
-                        <tr>
-                            <td><strong>1년 ~ 2년</strong></td>
-                            <td><strong>15일</strong></td>
-                            <td>전년도 출근율 80% 이상 및 1년 초과 근속 시</td>
-                        </tr>
-                        <tr>
-                            <td><strong>3년 ~ 4년</strong></td>
-                            <td><strong>16일</strong></td>
-                            <td>최초 1년 초과 매 2년마다 1일 가산</td>
-                        </tr>
-                        <tr>
-                            <td><strong>5년 ~ 6년</strong></td>
-                            <td><strong>17일</strong></td>
-                            <td>기본 15일 + 가산 2일</td>
-                        </tr>
-                        <tr>
-                            <td><strong>7년 ~ 8년</strong></td>
-                            <td><strong>18일</strong></td>
-                            <td>기본 15일 + 가산 3일</td>
-                        </tr>
-                        <tr>
-                            <td><strong>9년 ~ 10년</strong></td>
-                            <td><strong>19일</strong></td>
-                            <td>기본 15일 + 가산 4일</td>
-                        </tr>
-                        <tr>
-                            <td><strong>11년 ~ 20년</strong></td>
-                            <td><strong>20일 ~ 24일</strong></td>
-                            <td>2년마다 1일씩 지속 가산</td>
-                        </tr>
-                        <tr>
-                            <td><strong>21년 이상</strong></td>
-                            <td>최대 <strong>25일</strong></td>
-                            <td>법정 연차휴가 상한선 (최대 25일)</td>
-                        </tr>
-                    </tbody>
-                </table>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Q5. 단시간 알바 연차는 일수인가요, 시간인가요?</span>
+              <span class="faq-icon">▼</span>
+            </button>
+            <div class="faq-a">
+              법적으로 <strong>시간 단위</strong>로 산정하는 것이 원칙입니다. 근로기준법 시행령 별표 2에 따라 <code>통상 연차일수 × (주 소정근로시간 ÷ 40) × 8시간</code>으로 계산한 뒤, 1일 소정근로시간으로 나누어 참고용 일수로 병기합니다.
             </div>
-        </section>
+          </div>
 
-        <!-- SEO 안내 2: 단시간 알바 비례 연차 계산 공식 & 실제 예시 -->
-        <section class="card" aria-label="단시간 알바 비례 연차 계산 공식 및 예시">
-            <h2 class="section-title">알바 단시간 근로자 비례 연차 계산 공식 &amp; 예시</h2>
-            <div class="info-list">
-                <div class="info-block">
-                    <h3>근로기준법 시행령 별표 2 비례 연차 공식</h3>
-                    <div class="formula-pill">통상근로자 연차일수 × (단시간 주 소정근로시간 ÷ 40시간) × 8시간</div>
-                    <p>상시 5인 이상 사업장에서 주 15시간 이상~39시간 이하로 일하는 단시간 알바는 통상근로자(주 40시간)의 근로시간에 비례하여 <strong>시간 단위</strong>로 연차가 발생합니다.</p>
-                </div>
-
-                <div class="info-block">
-                    <h3>실제 계산 예시 (2027 최저시급 10,700원 · 주 20시간 알바)</h3>
-                    <p><strong>조건:</strong> 5인 이상 매장, 주 20시간 근무, 시급 10,700원, 만 1년 초과 근속(통상 연차 15일 기준)</p>
-                    <p>• <strong>발생 연차 시간:</strong> 15일 × (20 ÷ 40) × 8시간 = <strong>60시간</strong></p>
-                    <p>• <strong>미사용 연차수당:</strong> 60시간 × 10,700원 = <strong>642,000원 (세전)</strong></p>
-                </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>Q6. 연차수당 세금은 어떻게 되나요?</span>
+              <span class="faq-icon">▼</span>
+            </button>
+            <div class="faq-a">
+              미사용 연차수당은 근로소득에 해당하므로 지급 시 소득세·지방소득세 및 4대보험료 등 원천징수 공제가 적용된 후 실수령액으로 입금됩니다. 본 계산기의 금액은 세전 기준입니다.
             </div>
-        </section>
-
-        <!-- SEO 안내 3: 자주 묻는 질문 (FAQ 아코디언) -->
-        <section class="card" aria-label="자주 묻는 질문">
-            <h2 class="section-title">자주 묻는 질문 (FAQ)</h2>
-            <div class="faq-list">
-                <div class="faq-item">
-                    <button type="button" class="faq-question">
-                        <span>Q1. 5인 미만 사업장 알바도 연차가 생기나요?</span>
-                        <span class="faq-icon">▼</span>
-                    </button>
-                    <div class="faq-answer">
-                        아니요. 근로기준법 제60조(연차 유급휴가)는 상시 5인 이상 사업장에만 적용됩니다. 따라서 5인 미만 소규모 카페·편의점 등에서는 법정 연차휴가 및 미사용 연차수당 지급 의무가 없습니다. (단, 퇴직금과 주휴수당은 5인 미만 사업장도 동일하게 적용됩니다.)
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button type="button" class="faq-question">
-                        <span>Q2. 딱 1년만 채우고 퇴사하면 연차가 11개인가요, 26개인가요?</span>
-                        <span class="faq-icon">▼</span>
-                    </button>
-                    <div class="faq-answer">
-                        대법원 판례에 따라 <strong>딱 1년(365일)만 근무하고 퇴사</strong>하는 경우 2년차 연차 15일은 발생하지 않으며, 1년 미만 기간 동안 매월 개근해 발생한 월차 최대 <strong>11일</strong>만 인정됩니다. 만 1년을 하루라도 초과해(366일 이상) 근무해야 15일이 추가로 발생해 최대 26일(11일+15일)이 됩니다.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button type="button" class="faq-question">
-                        <span>Q3. 주 15시간 미만 초단시간 알바도 연차를 받을 수 있나요?</span>
-                        <span class="faq-icon">▼</span>
-                    </button>
-                    <div class="faq-answer">
-                        아니요. 4주간을 평균하여 1주 소정근로시간이 15시간 미만인 초단시간 근로자는 근로기준법 제18조 제3항에 따라 주휴수당, 연차 유급휴가, 퇴직금 적용 대상에서 제외됩니다.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button type="button" class="faq-question">
-                        <span>Q4. 미사용 연차수당은 언제 지급되나요?</span>
-                        <span class="faq-icon">▼</span>
-                    </button>
-                    <div class="faq-answer">
-                        재직 중인 경우에는 연차 사용 기간(발생일로부터 1년)이 만료된 다음 날 수당 청구권이 생기며, 보통 그다음 급여일에 지급됩니다. 퇴사하는 경우에는 퇴직일로부터 <strong>14일 이내</strong>에 미사용 연차수당을 정산받아야 합니다.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button type="button" class="faq-question">
-                        <span>Q5. 회사가 연차 사용 촉진제도를 시행하면 수당을 못 받나요?</span>
-                        <span class="faq-icon">▼</span>
-                    </button>
-                    <div class="faq-answer">
-                        네. 회사가 근로기준법 제61조에 따른 적법한 절차(사용 기간 만료 6개월 전 서면 촉구, 2개월 전 사용 시기 지정 통보 등)를 모두 지켜 연차 사용을 촉진했음에도 근로자가 사용하지 않았다면 미사용 연차수당 지급 의무가 면제됩니다. 다만 구두 안내만 하거나 법정 절차를 지키지 않았다면 수당을 받을 수 있습니다.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 다른 계산기 교차 이동 카드 -->
-        <section class="cross-grid" aria-label="관련 계산기 바로가기">
-            <a href="index.html" class="cross-card">
-                <span class="cross-tag">1호기 계산기</span>
-                <span class="cross-title">2027 주휴수당·실수령액 계산기 →</span>
-                <span class="cross-desc">시급과 근무시간으로 주휴수당, 3.3%, 4대보험 월급을 한눈에 비교하세요.</span>
-            </a>
-            <a href="severance.html" class="cross-card">
-                <span class="cross-tag">2호기 계산기</span>
-                <span class="cross-title">알바 퇴직금·야간/연장수당 계산기 →</span>
-                <span class="cross-desc">1년 이상 알바 퇴직금 지급 여부와 5인 이상·미만 가산수당을 계산하세요.</span>
-            </a>
-        </section>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- 푸터 -->
+    <!-- 8. 푸터 -->
     <footer>
-        <div class="disclaimer">
-            <strong>안내 및 면책 고지:</strong> 본 계산기는 참고용이며 정확한 금액은 사업장 취업규칙 및 고용노동부 기준을 확인하세요. 실제 연차 발생일수와 수당은 출근율(80% 이상 여부), 회계연도 기준 적용 여부, 통상임금 산입 범위 및 연차 사용 촉진제도 시행 여부에 따라 달라질 수 있습니다.
-        </div>
-        <div class="footer-links">
-            <button type="button" class="footer-link-btn" data-modal="about">사이트 소개</button>
-            <button type="button" class="footer-link-btn" data-modal="privacy">개인정보처리방침</button>
-            <button type="button" class="footer-link-btn" data-modal="contact">문의하기</button>
-        </div>
-        <p>© 2026-2027 알바·급여 계산기 허브. All rights reserved.</p>
+      <p>© 2026 알바머니 계산기</p>
+      <p class="footer-email">문의: <a href="mailto:veloper739@gmail.com">veloper739@gmail.com</a></p>
+      <div class="footer-links">
+        <button type="button" class="footer-btn" data-modal="privacy">개인정보처리방침</button>
+        <button type="button" class="footer-btn" data-modal="terms">이용약관·법적 고지</button>
+        <button type="button" class="footer-btn" data-modal="contact">문의하기</button>
+      </div>
     </footer>
-</div>
+  </div>
 
-<!-- 토스트 알림 -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- 토스트 알림 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- 정책 안내 모달 -->
-<div class="modal-overlay" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h3 id="modalTitle">안내</h3>
-            <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">&times;</button>
-        </div>
-        <div class="modal-body" id="modalBody"></div>
+  <!-- 법적 고지 / 안내 모달 -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modalTitle">안내</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
     </div>
-</div>
+  </div>
 
-<script>
+  <script>
     (function () {
-        'use strict';
+      'use strict';
 
-        const DEFAULT_WAGE = 10700;
+      const CONTACT_EMAIL = 'veloper739@gmail.com';
+      const MS_PER_DAY = 86400000;
 
-        // 상태 관리
-        const state = {
-            workplaceSize: 'over5', // 'over5' | 'under5'
-            empType: 'fulltime',    // 'fulltime' | 'parttime'
-            wageMode: 'hourly'      // 'hourly' | 'monthly' (Tab A 전용)
-        };
+      // 상태 관리
+      const state = {
+        workerType: 'fulltime', // 'fulltime' | 'parttime'
+        status: 'working'       // 'working' | 'retired'
+      };
 
-        // DOM 요소 참조
-        const el = {
-            sizeBtns: document.querySelectorAll('#sizeSegment .seg-btn'),
-            under5Warning: document.getElementById('under5Warning'),
-            empTabBtns: document.querySelectorAll('.main-tab-btn'),
-            panelFulltime: document.getElementById('panel-fulltime'),
-            panelParttime: document.getElementById('panel-parttime'),
+      // DOM 요소 참조
+      const el = {
+        isOver5: document.getElementById('isOver5'),
+        under5Warning: document.getElementById('under5Warning'),
+        workerBtns: document.querySelectorAll('#workerTypeSeg .seg-btn'),
+        statusBtns: document.querySelectorAll('#statusSeg .seg-btn'),
 
-            startDate: document.getElementById('startDate'),
-            endDate: document.getElementById('endDate'),
-            tenureSummary: document.getElementById('tenureSummary'),
-            tenureMonthsBadge: document.getElementById('tenureMonthsBadge'),
+        startDate: document.getElementById('startDate'),
+        targetDate: document.getElementById('targetDate'),
+        btnQuickToday: document.getElementById('btnQuickToday'),
+        btnQuick365: document.getElementById('btnQuick365'),
+        btnQuick366: document.getElementById('btnQuick366'),
 
-            wageModeBtns: document.querySelectorAll('#wageModeSegment .seg-btn'),
-            ftHourlyWrap: document.getElementById('ftHourlyWrap'),
-            ftMonthlyWrap: document.getElementById('ftMonthlyWrap'),
-            ftHourlyWage: document.getElementById('ftHourlyWage'),
-            ftDailyHours: document.getElementById('ftDailyHours'),
-            ftMinWageBtn: document.getElementById('ftMinWageBtn'),
-            ftMonthlyWage: document.getElementById('ftMonthlyWage'),
-            ftUsedDays: document.getElementById('ftUsedDays'),
+        daysPerWeek: document.getElementById('daysPerWeek'),
+        hoursPerDay: document.getElementById('hoursPerDay'),
+        weeklyHoursSummary: document.getElementById('weeklyHoursSummary'),
+        weeklyHoursBadge: document.getElementById('weeklyHoursBadge'),
 
-            ptWeeklyHours: document.getElementById('ptWeeklyHours'),
-            ptHourlyWage: document.getElementById('ptHourlyWage'),
-            ptMinWageBtn: document.getElementById('ptMinWageBtn'),
-            ptUnder15Warning: document.getElementById('ptUnder15Warning'),
-            ptUsedHours: document.getElementById('ptUsedHours'),
+        hourlyWage: document.getElementById('hourlyWage'),
+        usedAnnual: document.getElementById('usedAnnual'),
+        usedUnit: document.getElementById('usedUnit'),
+        usedUnitLabel: document.getElementById('usedUnitLabel'),
+        attendanceOk: document.getElementById('attendanceOk'),
+        includeFirstYear: document.getElementById('includeFirstYear'),
 
-            resultHero: document.getElementById('resultHero'),
-            heroLabel: document.getElementById('heroLabel'),
-            resultStatusBadge: document.getElementById('resultStatusBadge'),
-            allowanceDisplay: document.getElementById('allowanceDisplay'),
-            heroSubNote: document.getElementById('heroSubNote'),
+        kpiTotalGranted: document.getElementById('kpiTotalGranted'),
+        kpiTotalGrantedSub: document.getElementById('kpiTotalGrantedSub'),
+        kpiRemaining: document.getElementById('kpiRemaining'),
+        kpiRemainingSub: document.getElementById('kpiRemainingSub'),
+        kpiAllowanceLabel: document.getElementById('kpiAllowanceLabel'),
+        kpiAllowance: document.getElementById('kpiAllowance'),
+        kpiAllowanceSub: document.getElementById('kpiAllowanceSub'),
 
-            lblGranted: document.getElementById('lblGranted'),
-            valGranted: document.getElementById('valGranted'),
-            lblRemaining: document.getElementById('lblRemaining'),
-            valRemaining: document.getElementById('valRemaining'),
-            lblUnitWage: document.getElementById('lblUnitWage'),
-            valUnitWage: document.getElementById('valUnitWage'),
-            valGrantType: document.getElementById('valGrantType'),
-            formulaBox: document.getElementById('formulaBox'),
+        detTotalDays: document.getElementById('detTotalDays'),
+        detTenure: document.getElementById('detTenure'),
+        detMonthly: document.getElementById('detMonthly'),
+        detMonthlySub: document.getElementById('detMonthlySub'),
+        detAnnual: document.getElementById('detAnnual'),
+        detAnnualSub: document.getElementById('detAnnualSub'),
+        detDailyUnit: document.getElementById('detDailyUnit'),
+        detWorkerMode: document.getElementById('detWorkerMode'),
 
-            copyBtn: document.getElementById('copyBtn'),
-            resetBtn: document.getElementById('resetBtn'),
-            toast: document.getElementById('toast'),
+        formulaBox: document.getElementById('formulaBox'),
+        timelineBody: document.getElementById('timelineBody'),
+        copyResultBtn: document.getElementById('copyResultBtn'),
+        resetBtn: document.getElementById('resetBtn'),
 
-            policyModal: document.getElementById('policyModal'),
-            modalTitle: document.getElementById('modalTitle'),
-            modalBody: document.getElementById('modalBody'),
-            modalCloseBtn: document.getElementById('modalCloseBtn'),
-            footerLinkBtns: document.querySelectorAll('.footer-link-btn')
-        };
+        toast: document.getElementById('toast'),
+        modalOverlay: document.getElementById('modalOverlay'),
+        modalTitle: document.getElementById('modalTitle'),
+        modalBody: document.getElementById('modalBody'),
+        modalCloseBtn: document.getElementById('modalCloseBtn'),
+        footerBtns: document.querySelectorAll('.footer-btn')
+      };
 
-        // 숫자 파싱 및 원화 포맷 유틸
-        function parseNum(str) {
-            const cleaned = String(str || '').replace(/[^0-9]/g, '');
-            return cleaned ? parseInt(cleaned, 10) : 0;
+      /* =========================================
+         1. 유틸리티 함수 (UTC 날짜 연산 / 안전한 숫자)
+         ========================================= */
+      function safeNonNeg(val, fallback) {
+        const n = parseFloat(val);
+        if (!Number.isFinite(n) || n < 0) return fallback || 0;
+        return n;
+      }
+
+      function round1(num) {
+        return Math.round(num * 10) / 10;
+      }
+
+      function formatKRW(num) {
+        const safe = Number.isFinite(num) ? Math.floor(num) : 0;
+        return safe.toLocaleString('ko-KR') + '원';
+      }
+
+      function parseDateUTC(dateStr) {
+        if (!dateStr) return null;
+        const p = dateStr.split('-').map(Number);
+        if (p.length !== 3 || p.some(isNaN)) return null;
+        return { y: p[0], m: p[1], d: p[2], utc: Date.UTC(p[0], p[1] - 1, p[2]) };
+      }
+
+      function formatDateUTC(utcMs) {
+        const d = new Date(utcMs);
+        const y = d.getUTCFullYear();
+        const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+        const day = String(d.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      // 월말/윤년 안전 클램핑 (예: 1월 31일 + 1개월 -> 2월 28일/29일)
+      function addMonthsClampedUTC(y, m, d, monthsToAdd) {
+        const totalMonths = (y * 12 + (m - 1)) + monthsToAdd;
+        const ny = Math.floor(totalMonths / 12);
+        const nm = (totalMonths % 12) + 1;
+        const lastDay = new Date(Date.UTC(ny, nm, 0)).getUTCDate();
+        const nd = Math.min(d, lastDay);
+        return Date.UTC(ny, nm - 1, nd);
+      }
+
+      function getTodayUTCString() {
+        const now = new Date();
+        const utc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        return formatDateUTC(utc);
+      }
+
+      // 토스트 알림
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2200);
+      }
+
+      // 클립보드 복사
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(okMsg || '복사되었습니다!'))
+            .catch(() => fallbackCopy(text, okMsg));
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(okMsg || '복사되었습니다!');
+        } catch (e) {
+          showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+        }
+      }
+
+      // 통상 연차일수를 단시간/일반 근로자 실제 시간으로 환산
+      function calcHoursFromBaseDays(baseDays, weeklyHours) {
+        if (baseDays <= 0 || weeklyHours < 15) return 0;
+        const cappedWeekly = Math.min(weeklyHours, 40);
+        return round1(baseDays * (cappedWeekly / 40) * 8);
+      }
+
+      /* =========================================
+         2. 메인 실시간 계산 & 렌더링
+         ========================================= */
+      let lastSummaryText = '';
+
+      function calculate() {
+        const isOver5 = el.isOver5.checked;
+        const attendanceOk = el.attendanceOk.checked;
+        const includeFirstYear = el.includeFirstYear.checked;
+        const daysPerWeek = safeNonNeg(el.daysPerWeek.value, 5);
+        const hoursPerDay = safeNonNeg(el.hoursPerDay.value, 8);
+        const weeklyHours = round1(daysPerWeek * hoursPerDay);
+        const hourlyWage = safeNonNeg(el.hourlyWage.value, 0);
+
+        el.under5Warning.style.display = isOver5 ? 'none' : 'block';
+        el.weeklyHoursSummary.textContent = `주 소정근로시간: ${weeklyHours.toFixed(1)}시간 (주 ${daysPerWeek}일 × ${hoursPerDay.toFixed(1)}시간)`;
+
+        const isUnder15 = weeklyHours < 15;
+        if (isUnder15) {
+          el.weeklyHoursBadge.textContent = '주 15시간 미만 (연차 미발생)';
+          el.weeklyHoursBadge.className = 'status-badge danger';
+        } else {
+          el.weeklyHoursBadge.textContent = '주 15시간 이상 충족';
+          el.weeklyHoursBadge.className = 'status-badge ok';
         }
 
-        function formatKRW(num) {
-            const safe = Number.isFinite(num) ? Math.round(num) : 0;
-            return safe.toLocaleString('ko-KR') + '원';
+        const startObj = parseDateUTC(el.startDate.value);
+        const targetObj = parseDateUTC(el.targetDate.value);
+
+        if (!startObj || !targetObj || targetObj.utc < startObj.utc) {
+          el.kpiTotalGranted.textContent = '0.0일';
+          el.kpiTotalGrantedSub.textContent = '날짜 확인 필요';
+          el.kpiRemaining.textContent = '0.0일';
+          el.kpiRemainingSub.textContent = '-';
+          el.kpiAllowance.textContent = '0원';
+          el.kpiAllowanceSub.textContent = '기준일은 입사일 이후여야 합니다.';
+          el.detTotalDays.textContent = '0일';
+          el.detTenure.textContent = '-';
+          el.timelineBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">올바른 입사일과 기준일을 입력해 주세요.</td></tr>';
+          return;
         }
 
-        function formatCommaInput(inputEl) {
-            const val = parseNum(inputEl.value);
-            inputEl.value = val > 0 ? val.toLocaleString('ko-KR') : '';
-            return val;
+        // 총 재직일수 (시작·종료일 포함)
+        const totalDays = Math.round((targetObj.utc - startObj.utc) / MS_PER_DAY) + 1;
+
+        // 만 개월수 (윤년/월말 클램핑 기준)
+        let completedMonths = 0;
+        while (addMonthsClampedUTC(startObj.y, startObj.m, startObj.d, completedMonths + 1) <= targetObj.utc) {
+          completedMonths++;
+          if (completedMonths > 600) break; // 안전 상한
         }
 
-        function round1(num) {
-            return Math.round(num * 10) / 10;
+        const completedYears = Math.floor(completedMonths / 12);
+        const remMonths = completedMonths % 12;
+
+        // 1년 미만 월차 발생 개월수 (최대 11개월)
+        const monthlyBaseDays = attendanceOk ? Math.min(11, completedMonths) : 0;
+
+        // 만 1년 이상 연차 발생일수
+        // 대법원 판례(2021다227100): 정확히 365일(completedYears===1 && totalDays===365)만 채우고 퇴사하면 15일 미발생
+        // 만 1년을 초과해(totalDays >= 366, completedMonths >= 12) 근로관계가 유지되어야 15일 발생
+        const annualEligibleByDays = totalDays >= 366 && completedYears >= 1;
+        const annualBaseDays = (attendanceOk && annualEligibleByDays)
+          ? Math.min(25, 15 + Math.floor((completedYears - 1) / 2))
+          : 0;
+
+        const appliedMonthlyBase = includeFirstYear ? monthlyBaseDays : 0;
+        const totalBaseDays = appliedMonthlyBase + annualBaseDays;
+
+        // 주 15시간 미만이면 법정 연차 0
+        const monthlyHours = isUnder15 ? 0 : calcHoursFromBaseDays(monthlyBaseDays, weeklyHours);
+        const annualHours = isUnder15 ? 0 : calcHoursFromBaseDays(annualBaseDays, weeklyHours);
+        const totalGrantedHours = isUnder15 ? 0 : calcHoursFromBaseDays(totalBaseDays, weeklyHours);
+
+        const safeDailyUnit = hoursPerDay > 0 ? hoursPerDay : 8;
+        const toDays = (hrs) => safeDailyUnit > 0 ? round1(hrs / safeDailyUnit) : 0;
+
+        const totalGrantedDays = toDays(totalGrantedHours);
+
+        // 기사용 연차 차감
+        const usedRaw = safeNonNeg(el.usedAnnual.value, 0);
+        const usedHours = el.usedUnit.value === 'days' ? round1(usedRaw * safeDailyUnit) : round1(usedRaw);
+        const remainingHours = Math.max(0, round1(totalGrantedHours - usedHours));
+        const remainingDays = toDays(remainingHours);
+
+        const allowance = Math.floor(remainingHours * hourlyWage);
+
+        // KPI 렌더링
+        el.kpiTotalGranted.textContent = `${totalGrantedDays.toFixed(1)}일`;
+        el.kpiTotalGrantedSub.textContent = `${totalGrantedHours.toFixed(1)}시간 (월차 ${includeFirstYear ? monthlyBaseDays : 0}일 + 연차 ${annualBaseDays}일 기준)`;
+
+        el.kpiRemaining.textContent = `${remainingDays.toFixed(1)}일`;
+        el.kpiRemainingSub.textContent = `${remainingHours.toFixed(1)}시간 (기사용 ${usedHours.toFixed(1)}시간 차감)`;
+
+        el.kpiAllowanceLabel.textContent = isOver5 ? '예상 미사용 연차수당 (세전)' : '참고용 예상 수당 (5인 미만 미적용)';
+        el.kpiAllowance.textContent = formatKRW(allowance);
+        el.kpiAllowanceSub.textContent = `${remainingHours.toFixed(1)}시간 × ${hourlyWage.toLocaleString('ko-KR')}원`;
+
+        // 상세 분석 렌더링
+        el.detTotalDays.textContent = `${totalDays.toLocaleString('ko-KR')}일`;
+        el.detTenure.textContent = `만 ${completedYears}년 ${remMonths}개월 (${state.status === 'working' ? '재직 중' : '퇴사 기준'})`;
+
+        el.detMonthly.textContent = `${toDays(monthlyHours).toFixed(1)}일 (${monthlyHours.toFixed(1)}시간)`;
+        el.detMonthlySub.textContent = attendanceOk
+          ? `개근 ${Math.min(11, completedMonths)}개월 기준${includeFirstYear ? ' · 수당 포함' : ' · 수당 제외'}`
+          : '개근 미충족 (0일)';
+
+        el.detAnnual.textContent = `${toDays(annualHours).toFixed(1)}일 (${annualHours.toFixed(1)}시간)`;
+        if (totalDays === 365 && completedYears === 1) {
+          el.detAnnualSub.textContent = '365일 퇴사 기준 → 15일 미발생';
+        } else if (annualEligibleByDays) {
+          el.detAnnualSub.textContent = `만 ${completedYears}년 초과 근속 (${annualBaseDays}일 부여)`;
+        } else {
+          el.detAnnualSub.textContent = '재직 366일째부터 15일 부여';
         }
 
-        // 날짜 파싱 및 근속기간(년/개월/일, 총 일수, 개근 만 개월수) 계산
-        function parseDateParts(dateStr) {
-            if (!dateStr) return null;
-            const p = dateStr.split('-').map(Number);
-            if (p.length !== 3 || p.some(isNaN)) return null;
-            return { y: p[0], m: p[1], d: p[2], utc: Date.UTC(p[0], p[1] - 1, p[2]) };
+        el.detDailyUnit.textContent = `${safeDailyUnit.toFixed(1)}시간 / ${hourlyWage.toLocaleString('ko-KR')}원`;
+        el.detWorkerMode.textContent = state.workerType === 'fulltime'
+          ? `일반 근로자 (주 ${weeklyHours.toFixed(1)}시간)`
+          : `단시간·알바 비례연차 (주 ${weeklyHours.toFixed(1)}시간)`;
+
+        // 계산 공식 표시
+        const cappedWeekly = Math.min(weeklyHours, 40);
+        if (isUnder15) {
+          el.formulaBox.innerHTML = '<strong>계산 공식:</strong> 주 소정근로시간이 <strong>15시간 미만</strong>이므로 근로기준법상 법정 연차가 발생하지 않습니다.';
+        } else if (!attendanceOk) {
+          el.formulaBox.innerHTML = '<strong>계산 공식:</strong> 출근율 80% 미만 / 개근 미충족 설정으로 법정 연차가 <strong>0시간</strong>으로 산정되었습니다.';
+        } else {
+          el.formulaBox.innerHTML = [
+            `<strong>단시간·일반 비례연차 적용 공식:</strong>`,
+            `통상 연차일수(${totalBaseDays}일) × (주 소정근로시간 ${cappedWeekly.toFixed(1)}시간 ÷ 40시간) × 8시간 = <strong>${totalGrantedHours.toFixed(1)}시간</strong> (1일 ${safeDailyUnit.toFixed(1)}시간 환산 시 <strong>${totalGrantedDays.toFixed(1)}일</strong>)`,
+            `• 미사용 연차수당: ${remainingHours.toFixed(1)}시간 × ${hourlyWage.toLocaleString('ko-KR')}원 = <strong>${formatKRW(allowance)}</strong>`
+          ].join('<br />');
         }
 
-        function calcTenure(startObj, endObj) {
-            const totalDays = Math.round((endObj.utc - startObj.utc) / 86400000);
+        // 타임라인 표 렌더링
+        renderTimeline(startObj, targetObj, totalDays, weeklyHours, safeDailyUnit, attendanceOk, isUnder15);
 
-            // 만 개월수 계산
-            let totalCompletedMonths = (endObj.y - startObj.y) * 12 + (endObj.m - startObj.m);
-            if (endObj.d < startObj.d) {
-                totalCompletedMonths -= 1;
-            }
-            totalCompletedMonths = Math.max(0, totalCompletedMonths);
+        // 복사 텍스트 준비
+        lastSummaryText = [
+          '[알바머니 계산기 · 연차 & 연차수당 계산 결과]',
+          `• 사업장: ${isOver5 ? '상시 5인 이상' : '상시 5인 미만 (참고용)'}`,
+          `• 기간: ${el.startDate.value} ~ ${el.targetDate.value} (총 ${totalDays.toLocaleString('ko-KR')}일 / 만 ${completedYears}년 ${remMonths}개월)`,
+          `• 근로 조건: 주 ${daysPerWeek}일 × ${hoursPerDay}시간 (주 ${weeklyHours.toFixed(1)}시간) / 통상시급 ${hourlyWage.toLocaleString('ko-KR')}원`,
+          `• 총 발생 연차: ${totalGrantedDays.toFixed(1)}일 (${totalGrantedHours.toFixed(1)}시간)`,
+          `• 기사용 차감 후 잔여: ${remainingDays.toFixed(1)}일 (${remainingHours.toFixed(1)}시간)`,
+          `------------------------`,
+          `▶ 예상 미사용 연차수당(세전): ${formatKRW(allowance)}`
+        ].join('\n');
+      }
 
-            const completedYears = Math.floor(totalCompletedMonths / 12);
-            const remMonths = totalCompletedMonths % 12;
+      function renderTimeline(startObj, targetObj, totalDays, weeklyHours, dailyUnit, attendanceOk, isUnder15) {
+        const rows = [];
 
-            // 남은 일수 계산
-            const anchorUTC = Date.UTC(startObj.y, startObj.m - 1 + totalCompletedMonths, startObj.d);
-            const remDays = Math.max(0, Math.round((endObj.utc - anchorUTC) / 86400000));
+        // 1) 1년 미만 월차 구간 (최대 11개월)
+        const firstMonthDate = formatDateUTC(addMonthsClampedUTC(startObj.y, startObj.m, startObj.d, 1));
+        const eleventhMonthDate = formatDateUTC(addMonthsClampedUTC(startObj.y, startObj.m, startObj.d, 11));
+        const mHours = (attendanceOk && !isUnder15) ? calcHoursFromBaseDays(11, weeklyHours) : 0;
+        const mDays = dailyUnit > 0 ? round1(mHours / dailyUnit) : 0;
+        const mGranted = totalDays >= 31;
 
-            return {
-                totalDays,
-                totalCompletedMonths,
-                completedYears,
-                remMonths,
-                remDays
-            };
+        rows.push({
+          label: '1년 미만 월차 (최대 11회)',
+          date: `${firstMonthDate} ~ ${eleventhMonthDate}`,
+          baseDays: '최대 11일',
+          actual: isUnder15 ? '0.0일 (0.0시간)' : `${mDays.toFixed(1)}일 (${mHours.toFixed(1)}시간)`,
+          status: mGranted ? '<span class="row-tag granted">발생 구간</span>' : '<span class="row-tag pending">예정</span>',
+          highlight: totalDays <= 365
+        });
+
+        // 2) 만 1년 초과 ~ 현재 연차 + 다음 2개 구간
+        const currentYearIdx = Math.max(1, Math.floor((totalDays - 1) / 365));
+        const maxShowYear = Math.min(25, currentYearIdx + 2);
+
+        for (let y = 1; y <= maxShowYear; y++) {
+          const grantUTC = addMonthsClampedUTC(startObj.y, startObj.m, startObj.d, y * 12);
+          const grantDateStr = formatDateUTC(grantUTC);
+          const base = Math.min(25, 15 + Math.floor((y - 1) / 2));
+          const hrs = (attendanceOk && !isUnder15) ? calcHoursFromBaseDays(base, weeklyHours) : 0;
+          const ds = dailyUnit > 0 ? round1(hrs / dailyUnit) : 0;
+
+          // y===1은 366일째(grantUTC === targetObj.utc일 때 365일 퇴사 경계) 판별
+          const isReached = targetObj.utc >= grantUTC && (y > 1 || totalDays >= 366);
+          const isBoundary365 = (y === 1 && totalDays === 365);
+
+          let tag = '<span class="row-tag pending">발생 예정</span>';
+          if (isBoundary365) {
+            tag = '<span class="row-tag unmet">365일 퇴사 미발생</span>';
+          } else if (isReached) {
+            tag = '<span class="row-tag granted">발생 완료</span>';
+          }
+
+          rows.push({
+            label: `만 ${y}년 초과 (${y + 1}년차)`,
+            date: grantDateStr,
+            baseDays: `${base}일`,
+            actual: isUnder15 ? '0.0일 (0.0시간)' : `${ds.toFixed(1)}일 (${hrs.toFixed(1)}시간)`,
+            status: tag,
+            highlight: y === currentYearIdx && isReached
+          });
         }
 
-        // 토스트 알림
-        let toastTimer = null;
-        function showToast(msg) {
-            el.toast.textContent = msg;
-            el.toast.classList.add('show');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2200);
+        el.timelineBody.innerHTML = rows.map(r => `
+          <tr class="${r.highlight ? 'row-highlight' : ''}">
+            <td>${r.label}</td>
+            <td>${r.date}</td>
+            <td class="num">${r.baseDays}</td>
+            <td class="num">${r.actual}</td>
+            <td>${r.status}</td>
+          </tr>
+        `).join('');
+      }
+
+      /* =========================================
+         3. 이벤트 바인딩
+         ========================================= */
+      el.workerBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.workerType = btn.dataset.type;
+          el.workerBtns.forEach(b => b.classList.toggle('active', b === btn));
+          if (state.workerType === 'fulltime') {
+            el.daysPerWeek.value = '5';
+            el.hoursPerDay.value = '8';
+          } else {
+            el.daysPerWeek.value = '5';
+            el.hoursPerDay.value = '5';
+          }
+          calculate();
+        });
+      });
+
+      el.statusBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.status = btn.dataset.status;
+          el.statusBtns.forEach(b => b.classList.toggle('active', b === btn));
+          calculate();
+        });
+      });
+
+      // 빠른 날짜 버튼
+      el.btnQuickToday.addEventListener('click', () => {
+        el.targetDate.value = getTodayUTCString();
+        calculate();
+      });
+
+      el.btnQuick365.addEventListener('click', () => {
+        const s = parseDateUTC(el.startDate.value);
+        if (!s) return;
+        el.targetDate.value = formatDateUTC(s.utc + 364 * MS_PER_DAY);
+        state.status = 'retired';
+        el.statusBtns.forEach(b => b.classList.toggle('active', b.dataset.status === 'retired'));
+        calculate();
+      });
+
+      el.btnQuick366.addEventListener('click', () => {
+        const s = parseDateUTC(el.startDate.value);
+        if (!s) return;
+        el.targetDate.value = formatDateUTC(s.utc + 365 * MS_PER_DAY);
+        state.status = 'working';
+        el.statusBtns.forEach(b => b.classList.toggle('active', b.dataset.status === 'working'));
+        calculate();
+      });
+
+      el.usedUnit.addEventListener('change', () => {
+        el.usedUnitLabel.textContent = el.usedUnit.value === 'days' ? '일' : '시간';
+        calculate();
+      });
+
+      [
+        el.isOver5, el.startDate, el.targetDate, el.daysPerWeek,
+        el.hoursPerDay, el.hourlyWage, el.usedAnnual,
+        el.attendanceOk, el.includeFirstYear
+      ].forEach(node => {
+        node.addEventListener('input', calculate);
+        node.addEventListener('change', calculate);
+      });
+
+      el.copyResultBtn.addEventListener('click', () => {
+        copyText(lastSummaryText, '계산 결과가 복사되었습니다!');
+      });
+
+      el.resetBtn.addEventListener('click', () => {
+        el.isOver5.checked = true;
+        state.workerType = 'fulltime';
+        state.status = 'working';
+        el.workerBtns.forEach(b => b.classList.toggle('active', b.dataset.type === 'fulltime'));
+        el.statusBtns.forEach(b => b.classList.toggle('active', b.dataset.status === 'working'));
+        el.startDate.value = '2025-11-01';
+        el.targetDate.value = '2026-12-17';
+        el.daysPerWeek.value = '5';
+        el.hoursPerDay.value = '8';
+        el.hourlyWage.value = '10000';
+        el.usedAnnual.value = '0';
+        el.usedUnit.value = 'days';
+        el.usedUnitLabel.textContent = '일';
+        el.attendanceOk.checked = true;
+        el.includeFirstYear.checked = true;
+        calculate();
+        showToast('입력값이 초기화되었습니다.');
+      });
+
+      // FAQ 아코디언
+      document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('.faq-item').classList.toggle('open');
+        });
+      });
+
+      // 모달 로직 (ESC / 배경 클릭 닫기)
+      const modalData = {
+        privacy: {
+          title: '개인정보처리방침',
+          body: `<p><strong>1. 개인정보 미수집·비저장</strong><br />본 계산기는 이용자의 브라우저 내에서만 모든 연산을 처리하며, 입력하신 입사일·근로시간·급여 등 어떠한 정보도 서버에 전송하거나 저장하지 않습니다.</p>
+                 <p><strong>2. 쿠키 및 광고 안내</strong><br />향후 무료 서비스 운영을 위해 Google AdSense 등 제3자 광고 플랫폼이 맞춤형 광고 제공 목적으로 쿠키를 활용할 수 있습니다. 이용자는 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다.</p>
+                 <p><strong>3. 개인정보 담당 문의</strong><br /><a class="email-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>`
+        },
+        terms: {
+          title: '이용약관 · 법적 고지',
+          body: `<p>본 사이트에서 제공하는 연차 및 연차수당 계산 결과는 근로기준법 기준을 바탕으로 한 <strong>참고용 모의 계산치</strong>입니다.</p>
+                 <p>개별 근로계약, 취업규칙, 회계연도 기준 적용, 휴일·결근 산정 방식, 연차 사용촉진제도 시행 여부 등에 따라 실제 금액과 차이가 발생할 수 있으며, 본 결과는 법적 효력을 갖지 않습니다.</p>`
+        },
+        contact: {
+          title: '문의하기',
+          body: `<p>계산 오류 제보, 기능 개선 제안 및 기타 문의 사항은 아래 이메일로 연락해 주세요.</p>
+                 <div class="email-action-row">
+                   <a class="email-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
+                   <button type="button" class="email-copy-btn" id="copyEmailBtn">이메일 복사</button>
+                 </div>`
         }
+      };
 
-        // 클립보드 복사 (iFrame 호환 execCommand)
-        function copyToClipboard(text) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                showToast('결과가 복사되었습니다!');
-            } catch (e) {
-                showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
-            }
+      function closeModal() {
+        el.modalOverlay.classList.remove('open');
+      }
+
+      el.footerBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const info = modalData[btn.dataset.modal];
+          if (!info) return;
+          el.modalTitle.textContent = info.title;
+          el.modalBody.innerHTML = info.body;
+          el.modalOverlay.classList.add('open');
+
+          const copyEmailBtn = document.getElementById('copyEmailBtn');
+          if (copyEmailBtn) {
+            copyEmailBtn.addEventListener('click', () => copyText(CONTACT_EMAIL, '이메일 주소가 복사되었습니다!'));
+          }
+        });
+      });
+
+      el.modalCloseBtn.addEventListener('click', closeModal);
+      el.modalOverlay.addEventListener('click', (e) => {
+        if (e.target === el.modalOverlay) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && el.modalOverlay.classList.contains('open')) {
+          closeModal();
         }
+      });
 
-        // 메인 실시간 계산 함수
-        function calculateAndRender() {
-            const startObj = parseDateParts(el.startDate.value);
-            const endObj = parseDateParts(el.endDate.value);
-
-            const isUnder5 = state.workplaceSize === 'under5';
-            el.under5Warning.style.display = isUnder5 ? 'block' : 'none';
-
-            // 날짜 유효성 검사
-            if (!startObj || !endObj || endObj.utc < startObj.utc) {
-                el.tenureSummary.textContent = '근속기간: 날짜를 올바르게 입력해 주세요.';
-                el.tenureMonthsBadge.textContent = '날짜 오류';
-                el.resultHero.classList.add('inactive');
-                el.resultStatusBadge.className = 'status-pill err';
-                el.resultStatusBadge.textContent = '날짜 확인 필요';
-                el.allowanceDisplay.textContent = '0원';
-                el.heroSubNote.textContent = '기준일(퇴사 예정일)은 입사일과 같거나 이후 날짜여야 합니다.';
-                el.valGranted.textContent = '0';
-                el.valRemaining.textContent = '0';
-                el.valUnitWage.textContent = '0원';
-                el.valGrantType.textContent = '-';
-                el.formulaBox.textContent = '올바른 입사일과 기준일을 입력하면 계산 공식이 표시됩니다.';
-                return;
-            }
-
-            const tenure = calcTenure(startObj, endObj);
-            el.tenureSummary.textContent = `근속기간: ${tenure.completedYears}년 ${tenure.remMonths}개월 ${tenure.remDays}일 (총 ${tenure.totalDays.toLocaleString('ko-KR')}일)`;
-            el.tenureMonthsBadge.textContent = `개근 기준 ${tenure.totalCompletedMonths}개월`;
-
-            // 법정 기본 연차일수 (근로기준법 제60조)
-            let baseDays = 0;
-            let grantTypeLabel = '';
-            if (tenure.completedYears < 1) {
-                baseDays = Math.min(11, tenure.totalCompletedMonths);
-                grantTypeLabel = '1년 미만 월차 (최대 11일)';
-            } else {
-                baseDays = Math.min(25, 15 + Math.floor((tenure.completedYears - 1) / 2));
-                grantTypeLabel = `만 ${tenure.completedYears}년 이상 연차`;
-            }
-
-            el.valGrantType.textContent = grantTypeLabel;
-
-            // -----------------------------------------
-            // TAB A: 일반 근로자 (주 40시간)
-            // -----------------------------------------
-            if (state.empType === 'fulltime') {
-                let dailyOrdinaryWage = 0;
-                let wageFormulaText = '';
-
-                if (state.wageMode === 'hourly') {
-                    const hWage = parseNum(el.ftHourlyWage.value);
-                    const dHours = Math.max(0, parseFloat(el.ftDailyHours.value) || 0);
-                    dailyOrdinaryWage = hWage * dHours;
-                    wageFormulaText = `시급 ${formatKRW(hWage)} × ${dHours}시간 = ${formatKRW(dailyOrdinaryWage)}`;
-                } else {
-                    const mWage = parseNum(el.ftMonthlyWage.value);
-                    dailyOrdinaryWage = (mWage / 209) * 8;
-                    wageFormulaText = `월 통상임금 ${formatKRW(mWage)} ÷ 209시간 × 8시간 = ${formatKRW(dailyOrdinaryWage)}`;
-                }
-
-                const usedDays = Math.max(0, parseFloat(el.ftUsedDays.value) || 0);
-                const remainingDays = Math.max(0, round1(baseDays - usedDays));
-                const allowance = remainingDays * dailyOrdinaryWage;
-
-                el.lblGranted.textContent = '발생 연차 (일)';
-                el.lblRemaining.textContent = '잔여(미사용) 연차';
-                el.lblUnitWage.textContent = '1일 통상임금';
-
-                el.valGranted.textContent = `${baseDays}일`;
-                el.valRemaining.textContent = `${remainingDays}일`;
-                el.valUnitWage.textContent = formatKRW(dailyOrdinaryWage);
-                el.allowanceDisplay.textContent = formatKRW(allowance);
-
-                if (isUnder5) {
-                    el.resultHero.classList.add('inactive');
-                    el.resultStatusBadge.className = 'status-pill warn';
-                    el.resultStatusBadge.textContent = '5인 미만 (참고용 계산)';
-                    el.heroLabel.textContent = '참고용 예상 연차수당 (법정 미적용)';
-                    el.heroSubNote.textContent = '5인 미만 사업장은 법정 연차 의무가 없으며, 5인 이상 기준 참고치입니다.';
-                } else {
-                    el.resultHero.classList.remove('inactive');
-                    el.resultStatusBadge.className = 'status-pill ok';
-                    el.resultStatusBadge.textContent = '법정 연차 적용';
-                    el.heroLabel.textContent = '예상 미사용 연차수당 (세전)';
-                    el.heroSubNote.textContent = `잔여 연차 ${remainingDays}일 × 1일 통상임금 ${formatKRW(dailyOrdinaryWage)}`;
-                }
-
-                el.formulaBox.innerHTML = [
-                    `<strong>적용 산식 (일반 근로자):</strong>`,
-                    `• 1일 통상임금: ${wageFormulaText}`,
-                    `• 발생 연차: ${grantTypeLabel} → <strong>${baseDays}일</strong> (사용 ${usedDays}일 / 잔여 ${remainingDays}일)`,
-                    `• 미사용 연차수당: ${remainingDays}일 × ${formatKRW(dailyOrdinaryWage)} = <strong>${formatKRW(allowance)}</strong>`
-                ].join('<br>');
-
-            // -----------------------------------------
-            // TAB B: 단시간 알바 (주 15~39시간 비례 연차)
-            // -----------------------------------------
-            } else {
-                const weeklyHours = Math.max(0, parseFloat(el.ptWeeklyHours.value) || 0);
-                const hourlyWage = parseNum(el.ptHourlyWage.value);
-                const usedHours = Math.max(0, parseFloat(el.ptUsedHours.value) || 0);
-                const isUnder15 = weeklyHours < 15;
-
-                el.ptUnder15Warning.style.display = isUnder15 ? 'block' : 'none';
-
-                const rawPropHours = isUnder15 ? 0 : baseDays * (weeklyHours / 40) * 8;
-                const propHoursDisplay = round1(rawPropHours);
-                const remainingHours = Math.max(0, round1(propHoursDisplay - usedHours));
-                const allowance = remainingHours * hourlyWage;
-
-                el.lblGranted.textContent = '발생 비례 연차 (시간)';
-                el.lblRemaining.textContent = '잔여(미사용) 연차';
-                el.lblUnitWage.textContent = '1시간 통상임금 (시급)';
-
-                el.valGranted.textContent = `${propHoursDisplay}시간`;
-                el.valRemaining.textContent = `${remainingHours}시간`;
-                el.valUnitWage.textContent = formatKRW(hourlyWage);
-                el.allowanceDisplay.textContent = formatKRW(allowance);
-
-                if (isUnder15) {
-                    el.resultHero.classList.add('inactive');
-                    el.resultStatusBadge.className = 'status-pill err';
-                    el.resultStatusBadge.textContent = '주 15시간 미만 (미대상)';
-                    el.heroLabel.textContent = '예상 미사용 연차수당 (세전)';
-                    el.heroSubNote.textContent = '주 소정근로시간 15시간 미만 초단시간 근로자는 법정 연차가 발생하지 않습니다.';
-                } else if (isUnder5) {
-                    el.resultHero.classList.add('inactive');
-                    el.resultStatusBadge.className = 'status-pill warn';
-                    el.resultStatusBadge.textContent = '5인 미만 (참고용 계산)';
-                    el.heroLabel.textContent = '참고용 예상 비례 연차수당 (법정 미적용)';
-                    el.heroSubNote.textContent = '5인 미만 사업장은 법정 연차 의무가 없으며, 5인 이상 기준 참고치입니다.';
-                } else {
-                    el.resultHero.classList.remove('inactive');
-                    el.resultStatusBadge.className = 'status-pill ok';
-                    el.resultStatusBadge.textContent = '단시간 비례 연차 적용';
-                    el.heroLabel.textContent = '예상 미사용 연차수당 (세전)';
-                    el.heroSubNote.textContent = `잔여 비례 연차 ${remainingHours}시간 × 시급 ${formatKRW(hourlyWage)}`;
-                }
-
-                if (isUnder15) {
-                    el.formulaBox.innerHTML = `<strong>적용 산식 (단시간 알바):</strong><br>• 주 소정근로시간이 15시간 미만(${weeklyHours}시간)이므로 법정 비례 연차 발생 대상이 아닙니다.`;
-                } else {
-                    el.formulaBox.innerHTML = [
-                        `<strong>적용 산식 (단시간 비례 연차):</strong>`,
-                        `• 비례 연차 시간: ${baseDays}일 × (${weeklyHours}시간 ÷ 40시간) × 8시간 = <strong>${propHoursDisplay}시간</strong>`,
-                        `• 잔여 연차 시간: ${propHoursDisplay}시간 - ${usedHours}시간 = <strong>${remainingHours}시간</strong>`,
-                        `• 미사용 연차수당: ${remainingHours}시간 × ${formatKRW(hourlyWage)} = <strong>${formatKRW(allowance)}</strong>`
-                    ].join('<br>');
-                }
-            }
-        }
-
-        // 이벤트 바인딩
-        el.sizeBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                state.workplaceSize = btn.dataset.size;
-                el.sizeBtns.forEach(b => b.classList.toggle('active', b === btn));
-                calculateAndRender();
-            });
-        });
-
-        el.empTabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                state.empType = btn.dataset.emp;
-                el.empTabBtns.forEach(b => {
-                    const active = b === btn;
-                    b.classList.toggle('active', active);
-                    b.setAttribute('aria-selected', active ? 'true' : 'false');
-                });
-                el.panelFulltime.classList.toggle('active', state.empType === 'fulltime');
-                el.panelParttime.classList.toggle('active', state.empType === 'parttime');
-                calculateAndRender();
-            });
-        });
-
-        el.wageModeBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                state.wageMode = btn.dataset.wmode;
-                el.wageModeBtns.forEach(b => b.classList.toggle('active', b === btn));
-                el.ftHourlyWrap.style.display = state.wageMode === 'hourly' ? 'block' : 'none';
-                el.ftMonthlyWrap.style.display = state.wageMode === 'monthly' ? 'block' : 'none';
-                calculateAndRender();
-            });
-        });
-
-        [el.startDate, el.endDate].forEach(inp => inp.addEventListener('change', calculateAndRender));
-        [el.ftDailyHours, el.ftUsedDays, el.ptWeeklyHours, el.ptUsedHours].forEach(inp => inp.addEventListener('input', calculateAndRender));
-
-        el.ftHourlyWage.addEventListener('input', () => {
-            const val = formatCommaInput(el.ftHourlyWage);
-            el.ftMinWageBtn.classList.toggle('active', val === DEFAULT_WAGE);
-            calculateAndRender();
-        });
-
-        el.ftMonthlyWage.addEventListener('input', () => {
-            formatCommaInput(el.ftMonthlyWage);
-            calculateAndRender();
-        });
-
-        el.ptHourlyWage.addEventListener('input', () => {
-            const val = formatCommaInput(el.ptHourlyWage);
-            el.ptMinWageBtn.classList.toggle('active', val === DEFAULT_WAGE);
-            calculateAndRender();
-        });
-
-        el.ftMinWageBtn.addEventListener('click', () => {
-            el.ftHourlyWage.value = DEFAULT_WAGE.toLocaleString('ko-KR');
-            el.ftMinWageBtn.classList.add('active');
-            calculateAndRender();
-        });
-
-        el.ptMinWageBtn.addEventListener('click', () => {
-            el.ptHourlyWage.value = DEFAULT_WAGE.toLocaleString('ko-KR');
-            el.ptMinWageBtn.classList.add('active');
-            calculateAndRender();
-        });
-
-        // 결과 복사 버튼
-        el.copyBtn.addEventListener('click', () => {
-            const modeLabel = state.empType === 'fulltime' ? '일반 근로자 (주 40시간)' : `단시간 알바 (주 ${el.ptWeeklyHours.value}시간)`;
-            const sizeLabel = state.workplaceSize === 'over5' ? '5인 이상 사업장' : '5인 미만 사업장 (참고용)';
-            const summary = [
-                '[2027 연차 발생일수 & 연차수당 계산 결과]',
-                `• 구분: ${modeLabel} / ${sizeLabel}`,
-                `• 기간: ${el.startDate.value} ~ ${el.endDate.value} (${el.tenureSummary.textContent.replace('근속기간: ', '')})`,
-                `• 발생 연차: ${el.valGranted.textContent} (${el.valGrantType.textContent})`,
-                `• 잔여(미사용) 연차: ${el.valRemaining.textContent}`,
-                `• 통상임금 기준: ${el.valUnitWage.textContent}`,
-                `------------------------`,
-                `▶ 예상 미사용 연차수당(세전): ${el.allowanceDisplay.textContent}`
-            ].join('\n');
-            copyToClipboard(summary);
-        });
-
-        // 초기화 버튼
-        el.resetBtn.addEventListener('click', () => {
-            state.workplaceSize = 'over5';
-            state.wageMode = 'hourly';
-            el.sizeBtns.forEach(b => b.classList.toggle('active', b.dataset.size === 'over5'));
-            el.wageModeBtns.forEach(b => b.classList.toggle('active', b.dataset.wmode === 'hourly'));
-            el.ftHourlyWrap.style.display = 'block';
-            el.ftMonthlyWrap.style.display = 'none';
-
-            el.startDate.value = '2025-12-17';
-            el.endDate.value = '2026-12-17';
-            el.ftHourlyWage.value = '10,700';
-            el.ftMinWageBtn.classList.add('active');
-            el.ftDailyHours.value = '8';
-            el.ftMonthlyWage.value = '2,236,300';
-            el.ftUsedDays.value = '0';
-
-            el.ptWeeklyHours.value = '20';
-            el.ptHourlyWage.value = '10,700';
-            el.ptMinWageBtn.classList.add('active');
-            el.ptUsedHours.value = '0';
-
-            calculateAndRender();
-            showToast('입력값이 초기화되었습니다.');
-        });
-
-        // FAQ 아코디언
-        document.querySelectorAll('.faq-question').forEach(btn => {
-            btn.addEventListener('click', () => {
-                btn.closest('.faq-item').classList.toggle('open');
-            });
-        });
-
-        // 정책 모달
-        const modalContents = {
-            about: {
-                title: '사이트 소개',
-                body: '<p><strong>알바·급여 계산기 허브</strong>는 아르바이트생과 직장인이 주휴수당, 실수령액, 퇴직금, 야간·연장수당, 연차 및 연차수당을 쉽고 정확하게 확인할 수 있도록 제작된 무료 웹 도구 모음입니다.</p><p>모든 계산은 사용자의 브라우저 내에서 즉시 처리되며 별도의 회원가입이 필요하지 않습니다.</p>'
-            },
-            privacy: {
-                title: '개인정보처리방침',
-                body: '<p>본 사이트는 이용자의 입사일·급여 등 입력 정보를 서버에 수집하거나 저장하지 않습니다.</p><p>향후 무료 서비스 운영을 위해 Google AdSense 등 제3자 광고 플랫폼이 쿠키를 활용할 수 있으며, 이용자는 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다.</p>'
-            },
-            contact: {
-                title: '문의하기',
-                body: '<p>계산 오류 제보 및 기능 개선 의견은 아래 이메일로 연락해 주세요.</p><p><strong>운영자 이메일:</strong> veloper739@gmail.com<br><span style="font-size:0.8rem; color:#64748b;">(배포 전 본인 이메일 주소로 수정해 주세요)</span></p>'
-            }
-        };
-
-        el.footerLinkBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const info = modalContents[btn.dataset.modal];
-                if (info) {
-                    el.modalTitle.textContent = info.title;
-                    el.modalBody.innerHTML = info.body;
-                    el.policyModal.classList.add('open');
-                }
-            });
-        });
-
-        el.modalCloseBtn.addEventListener('click', () => el.policyModal.classList.remove('open'));
-        el.policyModal.addEventListener('click', (e) => {
-            if (e.target === el.policyModal) el.policyModal.classList.remove('open');
-        });
-
-        // 초기 계산 실행
-        calculateAndRender();
+      // 초기 계산 실행
+      calculate();
     })();
-</script>
-
+  </script>
 </body>
 </html>
