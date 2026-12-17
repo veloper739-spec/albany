@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027년 최저임금 알바 주휴수당·실수령액 계산기 | 급여 자동 계산</title>
+    <meta name="description" content="2027년 최저임금(10,700원) 기준 알바 주휴수당, 월급, 주급, 3.3% 프리랜서 공제 및 4대보험 실수령액을 1초 만에 정확하게 계산해 보세요.">
+    <meta name="keywords" content="2027년 최저임금, 알바 급여 계산기, 주휴수당 계산기, 알바 실수령액, 3.3% 계산기, 4대보험 계산기">
+    
+    <!-- Open Graph / SNS 공유 메타태그 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="2027년 최저임금 알바 주휴수당·실수령액 계산기">
+    <meta property="og:description" content="시급과 근무시간만 입력하면 주휴수당, 세전 월급, 3.3% 및 4대보험 공제 후 실수령액을 즉시 계산해 드립니다.">
+    <meta property="og:locale" content="ko_KR">
+
+    <style>
+        /* =========================================
+           1. 디자인 토큰 및 기본 스타일
+           ========================================= */
+        :root {
+            --bg-page: #F5F7FA;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F1F5F9;
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --primary-light: #EFF6FF;
+            --text-main: #111827;
+            --text-sub: #4B5563;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            --success-bg: #ECFDF5;
+            --success-text: #059669;
+            --warning-bg: #FFFBEB;
+            --warning-text: #D97706;
+            --danger-text: #DC2626;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-card: 0 4px 20px rgba(17, 24, 39, 0.05);
+            --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+        }
+
+        /* =========================================
+           2. 헤더 영역
+           ========================================= */
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-top: 8px;
+        }
+
+        .badge-year {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+        }
+
+        /* =========================================
+           3. 공통 카드 스타일
+           ========================================= */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(229, 231, 235, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* =========================================
+           4. 입력 폼 스타일
+           ========================================= */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .text-input, .select-input {
+            width: 100%;
+            height: 50px;
+            padding: 0 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: #FFFFFF;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .text-input:focus, .select-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .input-unit {
+            position: absolute;
+            right: 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .text-input.has-unit {
+            padding-right: 44px;
+            text-align: right;
+        }
+
+        /* 시급 프리셋 버튼 */
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .preset-btn {
+            background-color: var(--bg-subtle);
+            color: var(--text-sub);
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding: 7px 13px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .preset-btn:hover {
+            background-color: #E2E8F0;
+            color: var(--text-main);
+        }
+
+        .preset-btn.active {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-color: #BFDBFE;
+        }
+
+        /* 일일 근무시간 그리드 */
+        .time-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* 주당 근무일수 버튼 */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .day-btn {
+            height: 44px;
+            border: 1.5px solid var(--border);
+            background-color: #FFFFFF;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .day-btn:hover {
+            border-color: #93C5FD;
+        }
+
+        .day-btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+        }
+
+        /* 주간 총 근무시간 요약 배지 */
+        .weekly-summary-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--bg-subtle);
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            margin-top: 12px;
+            font-size: 0.88rem;
+        }
+
+        .weekly-hours-text {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .status-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .status-badge.eligible {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .status-badge.ineligible {
+            background-color: var(--warning-bg);
+            color: var(--warning-text);
+        }
+
+        /* 토글 스위치 */
+        .toggle-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 14px;
+            background-color: #F8FAFC;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        .toggle-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toggle-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .toggle-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .toggle-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #CBD5E1;
+            transition: 0.2s;
+            border-radius: 999px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.2s;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .switch input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        .switch input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        .switch input:disabled + .slider {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* 세금·공제 세그먼트 탭 */
+        .segmented-control {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background-color: var(--bg-subtle);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            gap: 4px;
+        }
+
+        .seg-btn {
+            border: none;
+            background: transparent;
+            padding: 11px 6px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .seg-btn.active {
+            background-color: #FFFFFF;
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
+        }
+
+        /* =========================================
+           5. 결과 카드 영역
+           ========================================= */
+        .result-hero {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.22);
+        }
+
+        .result-hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 6px;
+        }
+
+        .result-main-amount {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .result-effective-wage {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: rgba(255, 255, 255, 0.16);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* 상세 내역 그리드 */
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .breakdown-item {
+            background-color: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 13px 14px;
+        }
+
+        .breakdown-item.full-width {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bd-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .breakdown-item.full-width .bd-label {
+            margin-bottom: 0;
+        }
+
+        .bd-value {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .bd-value.deduct {
+            color: var(--danger-text);
+        }
+
+        .bd-value.holiday {
+            color: var(--primary);
+        }
+
+        /* 4대보험 세부 내역 박스 */
+        .insurance-detail-box {
+            display: none;
+            background-color: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            font-size: 0.84rem;
+        }
+
+        .insurance-detail-box.visible {
+            display: block;
+        }
+
+        .ins-title {
+            font-weight: 700;
+            color: #991B1B;
+            margin-bottom: 8px;
+        }
+
+        .ins-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 3px 0;
+            color: #7F1D1D;
+        }
+
+        .ins-note {
+            font-size: 0.76rem;
+            color: #991B1B;
+            opacity: 0.85;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #FCA5A5;
+        }
+
+        /* 공제 방식별 한눈에 비교 */
+        .compare-box {
+            margin-top: 16px;
+            margin-bottom: 18px;
+        }
+
+        .compare-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            margin-bottom: 10px;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .compare-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 10px;
+            text-align: center;
+            background-color: #FFFFFF;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .compare-card.highlighted {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .cmp-label {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .cmp-val {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .compare-card.highlighted .cmp-val {
+            color: var(--primary);
+        }
+
+        /* 액션 버튼 */
+        .action-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+        }
+
+        .btn {
+            height: 48px;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--text-main);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: #1F2937;
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-subtle);
+            color: var(--text-sub);
+        }
+
+        .btn-secondary:hover {
+            background-color: #E2E8F0;
+            color: var(--text-main);
+        }
+
+        /* =========================================
+           6. SEO 정보 안내 및 FAQ 섹션
+           ========================================= */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .info-block {
+            background-color: #F8FAFC;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .info-block h3 {
+            font-size: 0.96rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .info-block p {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+        }
+
+        .formula-pill {
+            display: inline-block;
+            background-color: #FFFFFF;
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            color: var(--primary);
+            margin: 6px 0;
+        }
+
+        /* 요약 비교표 */
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.85rem;
+        }
+
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+        }
+
+        .guide-table th {
+            background-color: var(--bg-subtle);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .guide-table td {
+            background-color: #FFFFFF;
+            color: var(--text-sub);
+        }
+
+        /* FAQ 아코디언 */
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 16px 4px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .faq-icon {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 4px 16px;
+            font-size: 0.88rem;
+            color: var(--text-sub);
+            line-height: 1.65;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* =========================================
+           7. 푸터 & 정책 모달 & 토스트
+           ========================================= */
+        footer {
+            text-align: center;
+            padding: 24px 12px 12px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .disclaimer {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 16px;
+            text-align: left;
+            line-height: 1.55;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+        .footer-link-btn {
+            background: none;
+            border: none;
+            color: var(--text-sub);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+            font-family: inherit;
+        }
+
+        .footer-link-btn:hover {
+            color: var(--primary);
+        }
+
+        /* 토스트 알림 */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: #111827;
+            color: #FFFFFF;
+            padding: 12px 20px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s, transform 0.25s;
+            z-index: 1000;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 모달 */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(17, 24, 39, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1100;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: #FFFFFF;
+            border-radius: var(--radius-lg);
+            max-width: 480px;
+            width: 100%;
+            max-height: 82vh;
+            overflow-y: auto;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            line-height: 1;
+            padding: 4px;
+        }
+
+        .modal-body {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+            line-height: 1.65;
+        }
+
+        .modal-body p {
+            margin-bottom: 10px;
+        }
+
+        /* 모바일 최적화 */
+        @media (max-width: 480px) {
+            .card {
+                padding: 18px;
+            }
+            header h1 {
+                font-size: 1.42rem;
+            }
+            .result-main-amount {
+                font-size: 1.9rem;
+            }
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+            .compare-card {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px 14px;
+            }
+            .cmp-label {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 헤더 -->
+    <header>
+        <span class="badge-year">2027년 최저시급 10,700원 반영</span>
+        <h1>알바 주휴수당·실수령액 계산기</h1>
+        <p>시급과 근무시간만 입력하면 월급·주휴수당·세금 공제액을 바로 계산합니다.</p>
+    </header>
+
+    <main>
+        <!-- 섹션 1: 계산기 입력 카드 -->
+        <section class="card" aria-label="급여 조건 입력">
+            <!-- 시급 입력 -->
+            <div class="form-group">
+                <label class="form-label" for="hourlyWage">
+                    <span>시급</span>
+                </label>
+                <div class="input-wrapper">
+                    <input type="text" id="hourlyWage" class="text-input has-unit" inputmode="numeric" value="10,700" aria-label="시급 입력">
+                    <span class="input-unit">원</span>
+                </div>
+                <div class="preset-row" id="wagePresets">
+                    <button type="button" class="preset-btn active" data-wage="10700">2027 최저 10,700원</button>
+                    <button type="button" class="preset-btn" data-wage="11000">11,000원</button>
+                    <button type="button" class="preset-btn" data-wage="12000">12,000원</button>
+                    <button type="button" class="preset-btn" data-wage="13000">13,000원</button>
+                    <button type="button" class="preset-btn" data-wage="15000">15,000원</button>
+                </div>
+            </div>
+
+            <!-- 일일 근무시간 -->
+            <div class="form-group">
+                <label class="form-label" for="dailyHours">
+                    <span>일일 근무시간 (휴게시간 제외)</span>
+                </label>
+                <div class="time-grid">
+                    <select id="dailyHours" class="select-input" aria-label="일일 근무 시간">
+                        <!-- JS로 0~24시간 생성 -->
+                    </select>
+                    <select id="dailyMinutes" class="select-input" aria-label="일일 근무 분">
+                        <option value="0" selected>0분</option>
+                        <option value="10">10분</option>
+                        <option value="15">15분</option>
+                        <option value="20">20분</option>
+                        <option value="30">30분</option>
+                        <option value="40">40분</option>
+                        <option value="45">45분</option>
+                        <option value="50">50분</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 주당 근무일수 -->
+            <div class="form-group">
+                <label class="form-label">
+                    <span>주당 근무일수</span>
+                </label>
+                <div class="days-grid" id="daysGrid" role="group" aria-label="주당 근무일수 선택">
+                    <button type="button" class="day-btn" data-days="1">1일</button>
+                    <button type="button" class="day-btn" data-days="2">2일</button>
+                    <button type="button" class="day-btn active" data-days="3">3일</button>
+                    <button type="button" class="day-btn" data-days="4">4일</button>
+                    <button type="button" class="day-btn" data-days="5">5일</button>
+                    <button type="button" class="day-btn" data-days="6">6일</button>
+                    <button type="button" class="day-btn" data-days="7">7일</button>
+                </div>
+
+                <!-- 주간 총 근무시간 요약 바 -->
+                <div class="weekly-summary-bar">
+                    <span class="weekly-hours-text" id="weeklyHoursSummary">주간 총 근무시간: 15시간 0분</span>
+                    <span class="status-badge eligible" id="holidayStatusBadge">주휴수당 지급 대상</span>
+                </div>
+            </div>
+
+            <!-- 옵션 토글 -->
+            <div class="form-group">
+                <div class="toggle-list">
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <span class="toggle-title">주휴수당 포함</span>
+                            <span class="toggle-desc" id="holidayToggleDesc">주 15시간 이상 개근 시 지급 (최대 주 40시간 기준)</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="includeHoliday" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <span class="toggle-title">수습기간 적용 (10% 감액)</span>
+                            <span class="toggle-desc">1년 이상 근로계약 시 최초 3개월 가능 (단순노무직 제외)</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="applyProbation">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 세금·공제 선택 -->
+            <div class="form-group">
+                <label class="form-label">
+                    <span>세금·보험 공제 방식</span>
+                </label>
+                <div class="segmented-control" id="taxSegment" role="tablist">
+                    <button type="button" class="seg-btn" data-tax="none" role="tab">미적용 (세전)</button>
+                    <button type="button" class="seg-btn active" data-tax="tax33" role="tab">3.3% 공제</button>
+                    <button type="button" class="seg-btn" data-tax="ins4" role="tab">4대보험 (약 9.4%)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 섹션 2: 계산 결과 카드 -->
+        <section class="card" aria-label="계산 결과">
+            <!-- 하이라이트 결과 -->
+            <div class="result-hero">
+                <div class="result-hero-top">
+                    <span id="heroLabel">월 예상 실수령액 (3.3% 공제)</span>
+                    <span>월 4.345주 기준</span>
+                </div>
+                <div class="result-main-amount" id="monthlyNetDisplay">0원</div>
+                <div class="result-effective-wage">
+                    <span>실질 시급 (주휴수당 반영):</span>
+                    <strong id="effectiveHourlyDisplay">0원</strong>
+                </div>
+            </div>
+
+            <!-- 상세 내역 그리드 -->
+            <div class="breakdown-grid">
+                <div class="breakdown-item">
+                    <div class="bd-label">월 기본급</div>
+                    <div class="bd-value" id="monthlyBaseDisplay">0원</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="bd-label">월 주휴수당</div>
+                    <div class="bd-value holiday" id="monthlyHolidayDisplay">0원</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="bd-label">예상 공제액</div>
+                    <div class="bd-value deduct" id="monthlyDeductDisplay">-0원</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="bd-label">주급 (실수령)</div>
+                    <div class="bd-value" id="weeklyNetDisplay">0원</div>
+                </div>
+                <div class="breakdown-item full-width">
+                    <span class="bd-label">일급 (기본급 기준)</span>
+                    <span class="bd-value" id="dailyBaseDisplay">0원</span>
+                </div>
+            </div>
+
+            <!-- 4대보험 선택 시 세부 공제 내역 -->
+            <div class="insurance-detail-box" id="insuranceDetailBox">
+                <div class="ins-title">4대보험 근로자 부담분 예상 내역 (월 기준)</div>
+                <div class="ins-row"><span>국민연금 (4.5%)</span><strong id="insPension">0원</strong></div>
+                <div class="ins-row"><span>건강보험 (3.545%)</span><strong id="insHealth">0원</strong></div>
+                <div class="ins-row"><span>장기요양보험 (건강보험의 12.95%)</span><strong id="insCare">0원</strong></div>
+                <div class="ins-row"><span>고용보험 (0.9%)</span><strong id="insEmp">0원</strong></div>
+                <div class="ins-note">
+                    * 2027년 실제 고시 요율, 사업장 규모, 근로소득 간이세액표에 따라 실제 공제액은 소폭 달라질 수 있습니다.
+                </div>
+            </div>
+
+            <!-- 공제 방식별 한눈에 비교 -->
+            <div class="compare-box">
+                <div class="compare-title">공제 방식별 월 예상 수령액 비교</div>
+                <div class="compare-grid">
+                    <div class="compare-card" id="cmpNoneCard">
+                        <div class="cmp-label">세전 월급</div>
+                        <div class="cmp-val" id="cmpNoneVal">0원</div>
+                    </div>
+                    <div class="compare-card highlighted" id="cmp33Card">
+                        <div class="cmp-label">3.3% 공제 후</div>
+                        <div class="cmp-val" id="cmp33Val">0원</div>
+                    </div>
+                    <div class="compare-card" id="cmpIns4Card">
+                        <div class="cmp-label">4대보험 공제 후</div>
+                        <div class="cmp-val" id="cmpIns4Val">0원</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 액션 버튼 -->
+            <div class="action-row">
+                <button type="button" class="btn btn-primary" id="copyBtn">결과 복사하기</button>
+                <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
+            </div>
+        </section>
+
+        <!-- 섹션 3: SEO 및 애드센스 승인용 계산 기준 안내 -->
+        <section class="card" aria-label="계산 공식 및 기준 안내">
+            <h2 class="section-title">계산 공식 및 급여 기준 안내</h2>
+            <div class="info-list">
+                <div class="info-block">
+                    <h3>1. 주휴수당 계산 공식</h3>
+                    <p>1주 동안 소정근로시간이 <strong>15시간 이상</strong>이고 약속된 근무일에 개근했다면, 일하지 않는 유급휴일(주휴일)에 대한 수당이 발생합니다.</p>
+                    <div class="formula-pill">(1주 소정근로시간 ÷ 40시간) × 8시간 × 시급</div>
+                    <p>단, 1주 근무시간이 40시간을 초과하더라도 주휴수당은 법정 기준인 <strong>최대 8시간분</strong>까지만 산정됩니다.</p>
+                </div>
+
+                <div class="info-block">
+                    <h3>2. 월급 환산 기준 (4.345주)</h3>
+                    <p>한 달은 정확히 4주(28일)가 아니라 30일 또는 31일입니다. 따라서 1년 365일을 7일과 12개월로 나눈 평균 주수(<strong>365 ÷ 7 ÷ 12 ≈ 4.345주</strong>)를 주급에 곱해 월 예상 급여를 계산합니다.</p>
+                </div>
+
+                <div class="info-block">
+                    <h3>3. 3.3% 공제 vs 4대보험 차이</h3>
+                    <p>아르바이트 계약 형태에 따라 공제 방식이 달라집니다.</p>
+                    <table class="guide-table">
+                        <thead>
+                            <tr>
+                                <th>구분</th>
+                                <th>공제율 (참고)</th>
+                                <th>주요 특징</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>3.3% 공제</strong></td>
+                                <td>3.3% (소득세 3% + 지방세 0.3%)</td>
+                                <td>프리랜서·사업소득자 방식. 다음 해 5월 종합소득세 신고로 환급 가능</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4대보험</strong></td>
+                                <td>약 9.4% 내외 (근로자 부담분)</td>
+                                <td>월 60시간 이상 근무 시 원칙적 가입 대상. 실업급여·연금 등 혜택 적용</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 섹션 4: 자주 묻는 질문 (FAQ 아코디언) -->
+        <section class="card" aria-label="자주 묻는 질문">
+            <h2 class="section-title">자주 묻는 질문 (FAQ)</h2>
+            <div class="faq-list" id="faqList">
+                <div class="faq-item">
+                    <button type="button" class="faq-question">
+                        <span>Q1. 주 15시간 딱 맞춰서 일해도 주휴수당을 받을 수 있나요?</span>
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        네, 받을 수 있습니다. 근로기준법상 주휴수당 지급 기준은 '1주 소정근로시간 15시간 이상'이므로, 하루 5시간씩 주 3일(총 15시간) 근무하고 개근했다면 정상적으로 주휴수당이 발생합니다.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question">
+                        <span>Q2. 한 주에 하루 결근하면 주휴수당은 어떻게 되나요?</span>
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        해당 주에 무단결근이나 개인 사유로 결근이 발생하면 그 주의 주휴수당은 지급되지 않습니다. 다만 지각이나 조퇴는 결근으로 보지 않으므로 주휴수당이 유지되며, 다음 주에 다시 개근하면 정상 지급됩니다.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question">
+                        <span>Q3. 알바인데 3.3%와 4대보험 중 무엇이 적용되나요?</span>
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        1개월 이상 근무하고 월 60시간(주 15시간) 이상 일하는 근로자라면 원칙적으로 4대보험 가입 대상입니다. 다만 현장에서는 단기·초단시간 근무나 사업장 협의에 따라 3.3% 원천징수를 적용하는 경우도 많으니 근로계약서 작성 시 미리 확인하는 것이 좋습니다.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question">
+                        <span>Q4. 월급 계산할 때 왜 4주가 아니라 4.345주를 곱하나요?</span>
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        4주는 28일에 불과하기 때문에 30일·31일이 포함된 실제 한 달 급여보다 적게 계산됩니다. 고용노동부와 일반 급여 계산에서는 1년 평균 월 주수인 4.345주(365일 ÷ 7일 ÷ 12개월)를 표준으로 사용합니다.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question">
+                        <span>Q5. 시급이나 보험 요율이 바뀌면 직접 수정할 수 있나요?</span>
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer">
+                        네, 상단 시급 입력란에 본인의 실제 시급을 자유롭게 숫자로 입력할 수 있습니다. 4대보험 요율은 매년 고시 기준에 맞춰 업데이트되며, 본 계산기는 참고용 예상 금액을 제공합니다.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="disclaimer">
+            <strong>안내 및 면책 고지:</strong> 본 계산기는 2027년 최저임금 및 일반적인 근로기준법 공식을 바탕으로 제작된 참고용 모의 계산기입니다. 실제 급여는 사업장의 휴게시간, 연장·야간수당, 2027년 확정 4대보험 요율 및 간이세액표에 따라 차이가 발생할 수 있으므로 정확한 금액은 고용주 또는 관할 고용노동부(1350)를 통해 확인하시기 바랍니다.
+        </div>
+        <div class="footer-links">
+            <button type="button" class="footer-link-btn" data-modal="about">사이트 소개</button>
+            <button type="button" class="footer-link-btn" data-modal="privacy">개인정보처리방침</button>
+            <button type="button" class="footer-link-btn" data-modal="contact">문의하기</button>
+        </div>
+        <p>© 2026-2027 알바 급여 계산기. All rights reserved.</p>
+    </footer>
+</div>
+
+<!-- 토스트 알림 -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 정책 안내 모달 -->
+<div class="modal-overlay" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">안내</h3>
+            <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    /* =========================================
+       알바 주휴수당·실수령액 계산기 핵심 로직
+       ========================================= */
+    (function () {
+        'use strict';
+
+        // 기본 상수
+        const DEFAULT_WAGE = 10700; // 2027년 최저시급
+        const WEEKS_PER_MONTH = 4.345;
+        const RATES = {
+            tax33: 0.033,
+            pension: 0.045,       // 국민연금 4.5%
+            health: 0.03545,      // 건강보험 3.545%
+            careRatio: 0.1295,    // 장기요양보험 (건강보험료의 12.95%)
+            employment: 0.009     // 고용보험 0.9%
+        };
+
+        // 상태 객체
+        const state = {
+            hourlyWage: DEFAULT_WAGE,
+            dailyHours: 5,
+            dailyMinutes: 0,
+            daysPerWeek: 3,
+            includeHoliday: true,
+            applyProbation: false,
+            taxMode: 'tax33' // 'none' | 'tax33' | 'ins4'
+        };
+
+        // DOM 요소 참조
+        const el = {
+            hourlyWage: document.getElementById('hourlyWage'),
+            wagePresets: document.querySelectorAll('#wagePresets .preset-btn'),
+            dailyHours: document.getElementById('dailyHours'),
+            dailyMinutes: document.getElementById('dailyMinutes'),
+            dayBtns: document.querySelectorAll('#daysGrid .day-btn'),
+            weeklyHoursSummary: document.getElementById('weeklyHoursSummary'),
+            holidayStatusBadge: document.getElementById('holidayStatusBadge'),
+            includeHoliday: document.getElementById('includeHoliday'),
+            holidayToggleDesc: document.getElementById('holidayToggleDesc'),
+            applyProbation: document.getElementById('applyProbation'),
+            taxBtns: document.querySelectorAll('#taxSegment .seg-btn'),
+
+            // 결과 표시 요소
+            heroLabel: document.getElementById('heroLabel'),
+            monthlyNetDisplay: document.getElementById('monthlyNetDisplay'),
+            effectiveHourlyDisplay: document.getElementById('effectiveHourlyDisplay'),
+            monthlyBaseDisplay: document.getElementById('monthlyBaseDisplay'),
+            monthlyHolidayDisplay: document.getElementById('monthlyHolidayDisplay'),
+            monthlyDeductDisplay: document.getElementById('monthlyDeductDisplay'),
+            weeklyNetDisplay: document.getElementById('weeklyNetDisplay'),
+            dailyBaseDisplay: document.getElementById('dailyBaseDisplay'),
+
+            // 4대보험 세부
+            insuranceDetailBox: document.getElementById('insuranceDetailBox'),
+            insPension: document.getElementById('insPension'),
+            insHealth: document.getElementById('insHealth'),
+            insCare: document.getElementById('insCare'),
+            insEmp: document.getElementById('insEmp'),
+
+            // 비교 카드
+            cmpNoneCard: document.getElementById('cmpNoneCard'),
+            cmp33Card: document.getElementById('cmp33Card'),
+            cmpIns4Card: document.getElementById('cmpIns4Card'),
+            cmpNoneVal: document.getElementById('cmpNoneVal'),
+            cmp33Val: document.getElementById('cmp33Val'),
+            cmpIns4Val: document.getElementById('cmpIns4Val'),
+
+            // 버튼 및 피드백
+            copyBtn: document.getElementById('copyBtn'),
+            resetBtn: document.getElementById('resetBtn'),
+            toast: document.getElementById('toast'),
+
+            // 모달
+            policyModal: document.getElementById('policyModal'),
+            modalTitle: document.getElementById('modalTitle'),
+            modalBody: document.getElementById('modalBody'),
+            modalCloseBtn: document.getElementById('modalCloseBtn'),
+            footerLinkBtns: document.querySelectorAll('.footer-link-btn')
+        };
+
+        // 숫자 포맷팅 (원 단위)
+        function formatKRW(num) {
+            const safe = Number.isFinite(num) ? Math.round(num) : 0;
+            return safe.toLocaleString('ko-KR') + '원';
+        }
+
+        // 일일 근무시간 select 옵션 초기화 (0~24시간)
+        function initHoursSelect() {
+            let html = '';
+            for (let i = 0; i <= 24; i++) {
+                html += `<option value="${i}" ${i === 5 ? 'selected' : ''}>${i}시간</option>`;
+            }
+            el.dailyHours.innerHTML = html;
+        }
+
+        // 4대보험 공제 계산 헬퍼
+        function calcInsurance4(grossAmount) {
+            const pension = Math.floor(grossAmount * RATES.pension);
+            const health = Math.floor(grossAmount * RATES.health);
+            const care = Math.floor(health * RATES.careRatio);
+            const employment = Math.floor(grossAmount * RATES.employment);
+            return {
+                pension,
+                health,
+                care,
+                employment,
+                total: pension + health + care + employment
+            };
+        }
+
+        // 전체 계산 및 화면 업데이트
+        function calculateAndRender() {
+            const wage = Math.max(0, state.hourlyWage || 0);
+            const effectiveBaseWage = state.applyProbation ? Math.floor(wage * 0.9) : wage;
+
+            const dailyTotalHours = (state.dailyHours || 0) + ((state.dailyMinutes || 0) / 60);
+            const weeklyHours = dailyTotalHours * (state.daysPerWeek || 0);
+
+            // 주간 총 시간 텍스트 (시간/분 분리)
+            const totalMinutesWeek = Math.round(weeklyHours * 60);
+            const wH = Math.floor(totalMinutesWeek / 60);
+            const wM = totalMinutesWeek % 60;
+            el.weeklyHoursSummary.textContent = `주간 총 근무시간: ${wH}시간 ${wM}분`;
+
+            // 주휴수당 대상 여부 (주 15시간 이상)
+            const isHolidayEligible = weeklyHours >= 15;
+            if (isHolidayEligible) {
+                el.holidayStatusBadge.textContent = '주휴수당 지급 대상';
+                el.holidayStatusBadge.className = 'status-badge eligible';
+                el.includeHoliday.disabled = false;
+                el.holidayToggleDesc.textContent = '주 15시간 이상 개근 시 지급 (최대 주 40시간 기준)';
+            } else {
+                el.holidayStatusBadge.textContent = '주 15시간 미만 (주휴수당 미대상)';
+                el.holidayStatusBadge.className = 'status-badge ineligible';
+                el.includeHoliday.disabled = true;
+                el.holidayToggleDesc.textContent = '주 15시간 미만 근무로 주휴수당이 자동 제외됩니다.';
+            }
+
+            // 기본급 & 주휴수당 계산
+            const dailyBasePay = effectiveBaseWage * dailyTotalHours;
+            const weeklyBasePay = effectiveBaseWage * weeklyHours;
+
+            let weeklyHolidayPay = 0;
+            if (isHolidayEligible && state.includeHoliday) {
+                const paidHolidayHours = (Math.min(weeklyHours, 40) / 40) * 8;
+                weeklyHolidayPay = effectiveBaseWage * paidHolidayHours;
+            }
+
+            const weeklyGross = weeklyBasePay + weeklyHolidayPay;
+            const monthlyBase = weeklyBasePay * WEEKS_PER_MONTH;
+            const monthlyHoliday = weeklyHolidayPay * WEEKS_PER_MONTH;
+            const monthlyGross = weeklyGross * WEEKS_PER_MONTH;
+
+            // 실질 시급 (주휴수당 반영)
+            const effectiveHourly = weeklyHours > 0 ? (weeklyGross / weeklyHours) : effectiveBaseWage;
+
+            // 3가지 공제 방식별 결과 산출
+            const deduct33 = Math.round(monthlyGross * RATES.tax33);
+            const ins4Monthly = calcInsurance4(monthlyGross);
+
+            const netNone = Math.round(monthlyGross);
+            const net33 = Math.max(0, Math.round(monthlyGross - deduct33));
+            const netIns4 = Math.max(0, Math.round(monthlyGross - ins4Monthly.total));
+
+            // 현재 선택된 세금 모드 반영
+            let activeNetMonthly = netNone;
+            let activeDeductMonthly = 0;
+            let activeWeeklyNet = weeklyGross;
+            let heroTitle = '월 예상 실수령액 (세전)';
+
+            if (state.taxMode === 'tax33') {
+                activeNetMonthly = net33;
+                activeDeductMonthly = deduct33;
+                activeWeeklyNet = weeklyGross * (1 - RATES.tax33);
+                heroTitle = '월 예상 실수령액 (3.3% 공제)';
+            } else if (state.taxMode === 'ins4') {
+                activeNetMonthly = netIns4;
+                activeDeductMonthly = ins4Monthly.total;
+                const ins4Weekly = calcInsurance4(weeklyGross);
+                activeWeeklyNet = Math.max(0, weeklyGross - ins4Weekly.total);
+                heroTitle = '월 예상 실수령액 (4대보험 공제)';
+            }
+
+            // DOM 업데이트
+            el.heroLabel.textContent = heroTitle;
+            el.monthlyNetDisplay.textContent = formatKRW(activeNetMonthly);
+            el.effectiveHourlyDisplay.textContent = formatKRW(effectiveHourly);
+
+            el.monthlyBaseDisplay.textContent = formatKRW(monthlyBase);
+            el.monthlyHolidayDisplay.textContent = formatKRW(monthlyHoliday);
+            el.monthlyDeductDisplay.textContent = activeDeductMonthly > 0 ? `-${formatKRW(activeDeductMonthly)}` : '0원';
+            el.weeklyNetDisplay.textContent = formatKRW(activeWeeklyNet);
+            el.dailyBaseDisplay.textContent = formatKRW(dailyBasePay);
+
+            // 4대보험 세부 내역 표시 여부
+            if (state.taxMode === 'ins4') {
+                el.insuranceDetailBox.classList.add('visible');
+                el.insPension.textContent = `-${formatKRW(ins4Monthly.pension)}`;
+                el.insHealth.textContent = `-${formatKRW(ins4Monthly.health)}`;
+                el.insCare.textContent = `-${formatKRW(ins4Monthly.care)}`;
+                el.insEmp.textContent = `-${formatKRW(ins4Monthly.employment)}`;
+            } else {
+                el.insuranceDetailBox.classList.remove('visible');
+            }
+
+            // 비교 카드 업데이트
+            el.cmpNoneVal.textContent = formatKRW(netNone);
+            el.cmp33Val.textContent = formatKRW(net33);
+            el.cmpIns4Val.textContent = formatKRW(netIns4);
+
+            el.cmpNoneCard.classList.toggle('highlighted', state.taxMode === 'none');
+            el.cmp33Card.classList.toggle('highlighted', state.taxMode === 'tax33');
+            el.cmpIns4Card.classList.toggle('highlighted', state.taxMode === 'ins4');
+        }
+
+        // 시급 프리셋 활성화 동기화
+        function syncWagePresets() {
+            el.wagePresets.forEach(btn => {
+                const presetVal = parseInt(btn.dataset.wage, 10);
+                btn.classList.toggle('active', presetVal === state.hourlyWage);
+            });
+        }
+
+        // 토스트 알림 표시
+        let toastTimer = null;
+        function showToast(message) {
+            el.toast.textContent = message;
+            el.toast.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.toast.classList.remove('show');
+            }, 2200);
+        }
+
+        // 결과 텍스트 클립보드 복사 (iFrame 호환 execCommand 사용)
+        function copyResultText() {
+            const taxName = state.taxMode === 'none' ? '미적용(세전)' : (state.taxMode === 'tax33' ? '3.3% 공제' : '4대보험 공제');
+            const probationText = state.applyProbation ? ' (수습 10% 감액 적용)' : '';
+            const text = [
+                '[2027 알바 급여 계산 결과]',
+                `• 시급: ${formatKRW(state.hourlyWage)}${probationText}`,
+                `• 근무: 일 ${state.dailyHours}시간 ${state.dailyMinutes}분 × 주 ${state.daysPerWeek}일`,
+                `• 공제 방식: ${taxName}`,
+                `------------------------`,
+                `▶ 월 예상 실수령액: ${el.monthlyNetDisplay.textContent}`,
+                `• 월 기본급: ${el.monthlyBaseDisplay.textContent}`,
+                `• 월 주휴수당: ${el.monthlyHolidayDisplay.textContent}`,
+                `• 예상 공제액: ${el.monthlyDeductDisplay.textContent}`,
+                `• 주급(실수령): ${el.weeklyNetDisplay.textContent}`,
+                `• 실질 시급: ${el.effectiveHourlyDisplay.textContent}`
+            ].join('\n');
+
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('계산 결과가 복사되었습니다. 카톡이나 메모장에 붙여넣어 보세요!');
+            } catch (err) {
+                showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+            }
+        }
+
+        // 이벤트 바인딩
+        function bindEvents() {
+            // 시급 입력 (숫자만 허용 + 콤마 포맷)
+            el.hourlyWage.addEventListener('input', (e) => {
+                const digits = e.target.value.replace(/[^0-9]/g, '');
+                const num = digits ? parseInt(digits, 10) : 0;
+                state.hourlyWage = Math.min(num, 9999999);
+                e.target.value = state.hourlyWage > 0 ? state.hourlyWage.toLocaleString('ko-KR') : '';
+                syncWagePresets();
+                calculateAndRender();
+            });
+
+            // 시급 프리셋 버튼
+            el.wagePresets.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.hourlyWage = parseInt(btn.dataset.wage, 10);
+                    el.hourlyWage.value = state.hourlyWage.toLocaleString('ko-KR');
+                    syncWagePresets();
+                    calculateAndRender();
+                });
+            });
+
+            // 일일 근무시간/분 변경
+            el.dailyHours.addEventListener('change', (e) => {
+                state.dailyHours = parseInt(e.target.value, 10) || 0;
+                calculateAndRender();
+            });
+
+            el.dailyMinutes.addEventListener('change', (e) => {
+                state.dailyMinutes = parseInt(e.target.value, 10) || 0;
+                calculateAndRender();
+            });
+
+            // 주당 근무일수 버튼
+            el.dayBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.daysPerWeek = parseInt(btn.dataset.days, 10);
+                    el.dayBtns.forEach(b => b.classList.toggle('active', b === btn));
+                    calculateAndRender();
+                });
+            });
+
+            // 토글 스위치
+            el.includeHoliday.addEventListener('change', (e) => {
+                state.includeHoliday = e.target.checked;
+                calculateAndRender();
+            });
+
+            el.applyProbation.addEventListener('change', (e) => {
+                state.applyProbation = e.target.checked;
+                calculateAndRender();
+            });
+
+            // 세금·공제 탭
+            el.taxBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.taxMode = btn.dataset.tax;
+                    el.taxBtns.forEach(b => b.classList.toggle('active', b === btn));
+                    calculateAndRender();
+                });
+            });
+
+            // 복사 및 초기화 버튼
+            el.copyBtn.addEventListener('click', copyResultText);
+            el.resetBtn.addEventListener('click', () => {
+                state.hourlyWage = DEFAULT_WAGE;
+                state.dailyHours = 5;
+                state.dailyMinutes = 0;
+                state.daysPerWeek = 3;
+                state.includeHoliday = true;
+                state.applyProbation = false;
+                state.taxMode = 'tax33';
+
+                el.hourlyWage.value = DEFAULT_WAGE.toLocaleString('ko-KR');
+                el.dailyHours.value = '5';
+                el.dailyMinutes.value = '0';
+                el.includeHoliday.checked = true;
+                el.applyProbation.checked = false;
+
+                el.dayBtns.forEach(b => b.classList.toggle('active', b.dataset.days === '3'));
+                el.taxBtns.forEach(b => b.classList.toggle('active', b.dataset.tax === 'tax33'));
+                syncWagePresets();
+                calculateAndRender();
+                showToast('입력값이 초기화되었습니다.');
+            });
+
+            // FAQ 아코디언
+            document.querySelectorAll('.faq-question').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.closest('.faq-item');
+                    item.classList.toggle('open');
+                });
+            });
+
+            // 정책 모달 콘텐츠
+            const modalContents = {
+                about: {
+                    title: '사이트 소개',
+                    body: '<p><strong>알바 주휴수당·실수령액 계산기</strong>는 아르바이트생과 소상공인 사장님이 복잡한 급여와 주휴수당, 세금 공제액을 쉽고 빠르게 확인할 수 있도록 제작된 무료 웹 도구입니다.</p><p>별도의 회원가입이나 앱 설치 없이 브라우저에서 즉시 계산되며, 입력하신 급여 정보는 서버에 저장되지 않습니다.</p>'
+                },
+                privacy: {
+                    title: '개인정보처리방침',
+                    body: '<p>본 사이트는 이용자의 개인정보를 직접 수집하거나 서버에 저장하지 않습니다. 모든 급여 계산은 이용자의 기기(브라우저) 내에서만 처리됩니다.</p><p>향후 사이트 운영 및 무료 서비스 유지를 위해 Google AdSense 등 제3자 광고 서비스가 쿠키를 사용할 수 있으며, 이용자는 브라우저 설정에서 쿠키 수집을 거부할 수 있습니다.</p>'
+                },
+                contact: {
+                    title: '문의하기',
+                    body: '<p>계산 오류 제보, 기능 개선 제안, 기타 문의 사항은 아래 이메일로 연락해 주시면 확인 후 답변드리겠습니다.</p><p><strong>운영자 이메일:</strong> veloper739@gmail.com<br><span style="font-size:0.8rem; color:#6B7280;">(배포 전 본인 이메일 주소로 수정해 주세요)</span></p>'
+                }
+            };
+
+            el.footerLinkBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const type = btn.dataset.modal;
+                    if (modalContents[type]) {
+                        el.modalTitle.textContent = modalContents[type].title;
+                        el.modalBody.innerHTML = modalContents[type].body;
+                        el.policyModal.classList.add('open');
+                    }
+                });
+            });
+
+            el.modalCloseBtn.addEventListener('click', () => el.policyModal.classList.remove('open'));
+            el.policyModal.addEventListener('click', (e) => {
+                if (e.target === el.policyModal) el.policyModal.classList.remove('open');
+            });
+        }
+
+        // 초기화 실행
+        initHoursSelect();
+        bindEvents();
+        calculateAndRender();
+    })();
+</script>
+
+</body>
+</html>
